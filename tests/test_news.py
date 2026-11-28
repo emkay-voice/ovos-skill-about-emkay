@@ -24,7 +24,7 @@ NEWS = {
     "groups": [{"id": "announcements", "name": "Announcements"}, {"id": "ideas", "name": "Ideas"},
                {"id": "brand-new", "name": "Brand new"}],
     "items": [
-        {"id": 3, "group": "ideas", "title": "A bigger face", "created": iso(1)},
+        {"id": 3, "group": "ideas", "title": "A bigger face 😀", "created": iso(1)},
         {"id": 2, "group": "announcements", "title": "Emkay Blocks is here", "created": iso(2),
          "speak": {"en": "Emkay Blocks is here.", "da": "Emkay Blocks er her.", "pt-PT": "Chegou."}},
         {"id": 1, "group": "announcements", "title": "Welcome", "created": iso(90)},

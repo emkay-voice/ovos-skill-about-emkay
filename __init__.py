@@ -9,7 +9,7 @@ shows the logo of the part it is talking about.
 
 It also tells what is new in Emkay Discussions ("what's new in Emkay?"),
 in the groups the person follows, and reads the announcements for the
-common reading pipeline ("read the news from Emkay"); see News from Emkay
+common reading pipeline ("read the announcements from Emkay"); see News from Emkay
 below.
 
 Emkay blacklists ovos-skill-personal, so the two do not answer the same
@@ -24,6 +24,7 @@ right in every language.)
 """
 import json
 import time
+import unicodedata
 from datetime import datetime
 from difflib import SequenceMatcher
 from os.path import dirname, isfile, join
@@ -184,6 +185,11 @@ def spoken(item: dict, lang: str) -> str:
     return ""
 
 
+def plain(title: str) -> str:
+    """A title to say: without emoji and other symbols ("Welcome 👋")."""
+    return " ".join("".join(c for c in title if unicodedata.category(c) not in ("So", "Sk", "Cs")).split())
+
+
 def group_names(lang: str) -> dict:
     """{group: its name} in a language (locale/<lang>/groups.value), as
     story_folder finds it: the language, another of its kind, English."""
@@ -229,7 +235,7 @@ class AboutEmkaySkill(OVOSSkill):
         self.heard = Heard(self.file_system.path)
         self.add_event("ovos.about-emkay.news", self.handle_page_news, speak_errors=False)
         self.add_event("ovos.about-emkay.news.read", self.handle_page_news_read, speak_errors=False)
-        # ... and something to read for the reading pipeline: "read the news from Emkay"
+        # ... and something to read for the reading pipeline: "read the announcements from Emkay"
         self.add_event("ovos.common_reading.search", self.handle_read_search)
         self.add_event(f"ovos.common_reading.fetch_content.{self.skill_id}", self.handle_read_fetch)
         self.add_event("ovos.common_reading.ping", self.handle_read_ping)
@@ -366,7 +372,7 @@ class AboutEmkaySkill(OVOSSkill):
         """One thread: what Emkay says about it, or its title; the title on the screen."""
         if self.gui.connected:
             self.gui.show_text(item.get("title", ""), title="Emkay", override_idle=20)
-        self.speak(spoken(item, self.lang) or item.get("title", ""), wait=True)
+        self.speak(spoken(item, self.lang) or plain(item.get("title", "")), wait=True)
 
     @intent_handler("whats_new.intent")
     def handle_whats_new(self, message: Message):
@@ -378,6 +384,7 @@ class AboutEmkaySkill(OVOSSkill):
         new = unheard(news.get("items", []), followed(self.settings), self.heard.heard)
         if not new:
             return self.speak_dialog("news_none")
+        self.heard.hear(i["id"] for i in new)   # now, so asking again while it talks is not told twice
         groups = by_group(new)
         self.speak_dialog("news_where", {"groups": self.join([self.group_name(g, news) for g in groups])},
                           wait=True)
@@ -388,9 +395,8 @@ class AboutEmkaySkill(OVOSSkill):
                     self.tell(item)
             else:
                 self.speak_dialog("news_titles", {"group": self.group_name(group, news),
-                                                  "titles": self.join([i.get("title", "") for i in items])},
+                                                  "titles": self.join([plain(i.get("title", "")) for i in items])},
                                   wait=True)
-        self.heard.hear(i["id"] for i in new)
 
     def tell_news_at_start(self, message: Message = None):
         """Once, a minute after Emkay starts: there is news, if there is any
@@ -423,13 +429,13 @@ class AboutEmkaySkill(OVOSSkill):
             self.heard.hear([item["id"]])
         self.bus.emit(message.response({"ok": bool(item)}))
 
-    # something to read: "read the news from Emkay" (ovos-common-reading-pipeline-plugin)
+    # something to read: "read the announcements from Emkay" (ovos-common-reading-pipeline-plugin)
 
     def read_langs(self):
         return sorted(p.name for p in (HERE / "locale").iterdir() if (p / "news_kind.voc").is_file())
 
     def handle_read_search(self, message: Message):
-        """Only when Emkay is named ("the news from Emkay"): the announcement
+        """Only when Emkay is named ("the announcements from Emkay"): the announcement
         whose title is asked for, or the newest one."""
         lang = message.data.get("lang") or self.lang
         hint = (message.data.get("collection_hint") or "").lower()
@@ -465,13 +471,14 @@ class AboutEmkaySkill(OVOSSkill):
         self.bus.emit(message.reply("ovos.common_reading.pong", {"skill_id": self.skill_id, "collection": "Emkay"}))
 
     def handle_read_vocabulary(self, message: Message = None):
-        """The words for "the news from Emkay", in each language there are words for."""
+        """The words for "the announcements from Emkay" in each language. Not "the news":
+        the reading pipeline leaves the news to news skills."""
         asked = {str(l).lower().split("-")[0] for l in ((message.data.get("langs") if message else None) or [])}
         for lang in self.read_langs():
             if asked and lang.split("-")[0].lower() not in asked:
                 continue
             data = {"skill_id": self.skill_id, "lang": lang.split("-")[0].lower(),
-                    "content_types": {"news": self.voc_list("news_kind", lang) or []},
+                    "content_types": {"announcement": self.voc_list("news_kind", lang) or []},
                     "collections": self.voc_list("news_collection", lang) or []}
             self.bus.emit(message.reply("ovos.common_reading.vocabulary", data) if message
                           else Message("ovos.common_reading.vocabulary", data))

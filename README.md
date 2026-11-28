@@ -38,7 +38,7 @@ the browser, and takes the place of ovos-skill-personal there.
 
 ```
 "What's new in Emkay?"         "Hvad er nyt i Emkay?"
-"Read the news from Emkay"     "Læs nyhederne fra Emkay"
+"Read the announcements from Emkay"   "Læs meddelelserne fra Emkay"
 ```
 
 "What's new in Emkay?" tells what is new in
@@ -53,10 +53,11 @@ You follow Announcements until you say otherwise; the other groups are a
 checkbox each in the settings (below). With `news_at_start` on, Emkay says
 when there is news a minute after it starts, once for each piece of news.
 
-"Read the news from Emkay" reads an announcement for the
+"Read the announcements from Emkay" reads one for the
 [common reading pipeline](https://github.com/OpenVoiceOS/ovos-common-reading-pipeline-plugin),
 with pause and continue: the newest, or the one whose title you say. It
-only answers when Emkay is named, so other news is not taken.
+only answers when Emkay is named. "Read the news" is not one of its
+sentences: the reading pipeline leaves the news to news skills.
 
 Reading Discussions needs a GitHub token, so the skill does not: every hour
 [emkay-voice.github.io](https://github.com/emkay-voice/emkay-voice.github.io)
