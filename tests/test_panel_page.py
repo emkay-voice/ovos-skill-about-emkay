@@ -28,14 +28,33 @@ def test_the_page_names_files_that_exist_and_its_own_messages():
             assert block["query"].startswith(PAGE["bus"])
 
 
+#: Emkay's languages: the page and the settings are in every one of them
+EMKAY = {"en-US", "da-DK", "de-DE", "nl-NL", "fr-FR", "es-ES", "it-IT", "pt-PT",
+         "ca-ES", "gl-ES", "eu-ES"}   # pt-BR reads pt-PT's: both are "pt" to the panel
+
+
+def labels(block):
+    """Every label a block names."""
+    # a list's text is a template, a text block's a label
+    out = {block.get(k) for k in ("heading", "meta", "empty")} | {block.get("text") if block["type"] == "text" else None}
+    out |= {block.get("split", {}).get(k) for k in ("true", "false")}
+    out |= {a["label"] for a in block.get("actions", [])}
+    return out - {None}
+
+
 def test_the_page_speaks_every_language_it_is_written_in():
     files = {p.parent.name: json.loads(p.read_text(encoding="utf-8"))
              for p in (ROOT / "locale").glob("*/controlpanel.json")}
     keys = set(files["en-US"])
-    used = {b["text"] for b in PAGE["blocks"] if b["type"] == "text"} | {PAGE["title"]}
-    assert used == keys
+    meta = json.loads((ROOT / "settingsmeta.json").read_text(encoding="utf-8"))["skillMetadata"]["sections"]
+    settings = {f"settings.{f['name']}" for s in meta for f in s["fields"] if f["name"].startswith("news_")}
+    settings |= {"settings.section.News from Emkay"}
+    used = set().union(*map(labels, PAGE["blocks"])) | {PAGE["title"]}
+    assert used | settings == keys
+    assert EMKAY <= set(files)
     for lang, table in files.items():
-        assert set(table) == keys, lang
+        # Emkay's languages have it all; the others, what is translated (English for the rest)
+        assert set(table) == keys if lang in EMKAY else set(table) <= keys, lang
         assert all(text.strip() for text in table.values()), lang
 
 

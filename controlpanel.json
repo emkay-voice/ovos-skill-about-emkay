@@ -29,6 +29,31 @@
   {
    "type": "text",
    "text": "aboutEmkay.more"
+  },
+  {
+   "type": "list",
+   "heading": "aboutEmkay.news.heading",
+   "query": "ovos.about-emkay.news",
+   "items": "items",
+   "key": "id",
+   "title": "{title}",
+   "meta": "aboutEmkay.news.meta",
+   "empty": "aboutEmkay.news.empty",
+   "split": {
+    "by": "new",
+    "true": "aboutEmkay.news.new",
+    "false": "aboutEmkay.news.old"
+   },
+   "actions": [
+    {
+     "label": "aboutEmkay.news.read",
+     "send": "ovos.about-emkay.news.read"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "aboutEmkay.news.follow"
   }
  ]
 }

@@ -84,7 +84,9 @@ def test_skill_json_names_this_skill():
 
 @pytest.mark.parametrize("lang", LANGS)
 def test_dialogs_only_use_known_fields(lang):
-    """{name}, {creator} and {year} are all a dialog may ask for."""
+    """{name}, {creator} and {year} are all a dialog may ask for; the news,
+    {groups}, {group} and {titles}."""
     for f in (ROOT / "locale" / lang).glob("*.dialog"):
         for field in re.findall(r"{(\w+)}", f.read_text(encoding="utf-8")):
-            assert field in ("name", "creator", "year"), (f.name, field)
+            allowed = ("groups", "group", "titles") if f.name.startswith("news_") else ("name", "creator", "year")
+            assert field in allowed, (f.name, field)

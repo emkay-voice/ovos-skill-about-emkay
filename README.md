@@ -34,6 +34,47 @@ the browser, and takes the place of ovos-skill-personal there.
 5. **Emkay**: OpenVoiceOS in a web browser. M K, after the Mark 1 and the
    Mark 2.
 
+## News from Emkay
+
+```
+"What's new in Emkay?"         "Hvad er nyt i Emkay?"
+"Read the news from Emkay"     "Læs nyhederne fra Emkay"
+```
+
+"What's new in Emkay?" tells what is new in
+[Emkay Discussions](https://github.com/orgs/emkay-voice/discussions) in the
+groups you follow: first where there is news ("There is something new in
+Announcements and Ideas"), then the announcements read aloud, and the
+titles of the new threads in the other groups. What you have heard is not
+told again. A thread more than a month old is never new, so the first time
+you do not hear the whole history.
+
+You follow Announcements until you say otherwise; the other groups are a
+checkbox each in the settings (below). With `news_at_start` on, Emkay says
+when there is news a minute after it starts, once for each piece of news.
+
+"Read the news from Emkay" reads an announcement for the
+[common reading pipeline](https://github.com/OpenVoiceOS/ovos-common-reading-pipeline-plugin),
+with pause and continue: the newest, or the one whose title you say. It
+only answers when Emkay is named, so other news is not taken.
+
+Reading Discussions needs a GitHub token, so the skill does not: every hour
+[emkay-voice.github.io](https://github.com/emkay-voice/emkay-voice.github.io)
+writes them to `https://emkay.ai/news.json` (its `tools/news.mjs`), and the
+skill reads that, at most every ten minutes. What an announcement says out
+loud, in each of Emkay's languages, is written in the post itself, in a
+comment GitHub does not show:
+
+```
+<!-- emkay
+en: Emkay Blocks is here: …
+da: Emkay Blocks er her: …
+-->
+```
+
+A post without one is told by its title. What you have heard is kept on the
+device, in the skill's own folder (`news_heard.json`), and is sent nowhere.
+
 ## Why a skill of its own
 
 ovos-skill-personal's answers come from a few settings (creator, year,
@@ -65,11 +106,14 @@ Installed where [ovos-control-panel](https://github.com/OpenVoiceOS/ovos-control
 runs, the skill adds an **About Emkay** page to its menu, right after the
 panel's own About. It shows the same story, in the device's language, with
 the same pictures, and the name, maker and year from the settings below.
+Under the story are the news from the groups you follow, new and heard, each
+with a button that reads it aloud.
 
 The page is described in `controlpanel.json` (see the panel's
 [docs/pages.md](https://github.com/OpenVoiceOS/ovos-control-panel/blob/dev/docs/pages.md)):
 the panel draws it, and asks the skill for the story with the message
-`ovos.about-emkay.story`. Its texts are in `locale/<lang>/controlpanel.json`.
+`ovos.about-emkay.story` and for the news with `ovos.about-emkay.news`
+(`ovos.about-emkay.news.read` reads one). Its texts are in `locale/<lang>/controlpanel.json`.
 The skill itself needs no web packages. The panel reads its pages when it
 starts, so restart it after installing the skill. Pictures in a page need
 ovos-control-panel 0.0.1a81 or newer.
@@ -81,6 +125,8 @@ ovos-control-panel 0.0.1a81 or newer.
 | `assistant_name` | Emkay |
 | `creator` | Andreas Lorensen |
 | `year_of_birth` | 2026 |
+| `news_follow_<group>` | a checkbox per group in Discussions: `announcements` on, the others off |
+| `news_at_start` | off: say when there is news, when Emkay starts |
 
 ## License
 

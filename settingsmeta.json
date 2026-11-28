@@ -23,6 +23,89 @@
             "value": "2026"
           }
         ]
+      },
+      {
+        "name": "News from Emkay",
+        "fields": [
+          {
+            "name": "news_follow_announcements",
+            "type": "checkbox",
+            "label": "Announcements",
+            "value": "true"
+          },
+          {
+            "name": "news_follow_general",
+            "type": "checkbox",
+            "label": "General",
+            "value": "false"
+          },
+          {
+            "name": "news_follow_ideas",
+            "type": "checkbox",
+            "label": "Ideas",
+            "value": "false"
+          },
+          {
+            "name": "news_follow_polls",
+            "type": "checkbox",
+            "label": "Polls",
+            "value": "false"
+          },
+          {
+            "name": "news_follow_emkay-help",
+            "type": "checkbox",
+            "label": "Emkay Help",
+            "value": "false"
+          },
+          {
+            "name": "news_follow_store-skills",
+            "type": "checkbox",
+            "label": "Store and Skills",
+            "value": "false"
+          },
+          {
+            "name": "news_follow_emkay-home-help",
+            "type": "checkbox",
+            "label": "Emkay Home Help",
+            "value": "false"
+          },
+          {
+            "name": "news_follow_home-assistant",
+            "type": "checkbox",
+            "label": "Home Assistant",
+            "value": "false"
+          },
+          {
+            "name": "news_follow_skill-development",
+            "type": "checkbox",
+            "label": "Skill Development",
+            "value": "false"
+          },
+          {
+            "name": "news_follow_plugins-voices",
+            "type": "checkbox",
+            "label": "Plugins and Voices",
+            "value": "false"
+          },
+          {
+            "name": "news_follow_translations",
+            "type": "checkbox",
+            "label": "Translations",
+            "value": "false"
+          },
+          {
+            "name": "news_follow_show-and-tell",
+            "type": "checkbox",
+            "label": "Show and tell",
+            "value": "false"
+          },
+          {
+            "name": "news_at_start",
+            "type": "checkbox",
+            "label": "Say when there is news, when Emkay starts",
+            "value": "false"
+          }
+        ]
       }
     ]
   }
