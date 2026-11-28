@@ -70,10 +70,11 @@ comment GitHub does not show:
 <!-- emkay
 en: Emkay Blocks is here: …
 da: Emkay Blocks er her: …
+title.da: Emkay Blocks er her
 -->
 ```
 
-A post without one is told by its title. What you have heard is kept on the
+A post without one is told by its title; `title.<lang>:` gives the title in a language. What you have heard is kept on the
 device, in the skill's own folder (`news_heard.json`), and is sent nowhere.
 
 ## Why a skill of its own

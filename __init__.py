@@ -172,11 +172,21 @@ def by_group(items: list) -> dict:
     return out
 
 
+def title(item: dict, lang: str) -> str:
+    """A thread's title in `lang` when the post gives one (title.<lang>:), else
+    its own; without emoji, to be said."""
+    return plain(in_lang(item.get("titles") or {}, lang) or item.get("title", ""))
+
+
 def spoken(item: dict, lang: str) -> str:
     """What Emkay says about a thread in `lang`: its own words for the
     language, then for another of its kind (pt-BR, pt-PT), then English;
     none, and it is just the title."""
-    said = item.get("speak") or {}
+    return in_lang(item.get("speak") or {}, lang)
+
+
+def in_lang(said: dict, lang: str) -> str:
+    """{lang: text}: the language, another of its kind (pt-BR, pt-PT), English, or ""."""
     lang = (lang or "en").replace("_", "-")
     base = lang.split("-")[0].lower()
     for key in [k for k in said if k.lower() == lang.lower()] + [k for k in said if k.split("-")[0] == base] + ["en"]:
@@ -371,8 +381,8 @@ class AboutEmkaySkill(OVOSSkill):
     def tell(self, item: dict):
         """One thread: what Emkay says about it, or its title; the title on the screen."""
         if self.gui.connected:
-            self.gui.show_text(item.get("title", ""), title="Emkay", override_idle=20)
-        self.speak(spoken(item, self.lang) or plain(item.get("title", "")), wait=True)
+            self.gui.show_text(title(item, self.lang), title="Emkay", override_idle=20)
+        self.speak(spoken(item, self.lang) or title(item, self.lang), wait=True)
 
     @intent_handler("whats_new.intent")
     def handle_whats_new(self, message: Message):
@@ -395,7 +405,7 @@ class AboutEmkaySkill(OVOSSkill):
                     self.tell(item)
             else:
                 self.speak_dialog("news_titles", {"group": self.group_name(group, news),
-                                                  "titles": self.join([plain(i.get("title", "")) for i in items])},
+                                                  "titles": self.join([title(i, self.lang) for i in items])},
                                   wait=True)
 
     def tell_news_at_start(self, message: Message = None):
@@ -416,7 +426,7 @@ class AboutEmkaySkill(OVOSSkill):
         news = self.news() or {}
         groups = followed(self.settings)
         new = {i["id"] for i in unheard(news.get("items", []), groups, self.heard.heard)}
-        items = [{"id": i["id"], "title": i.get("title", ""), "group": self.group_name(i.get("group"), news),
+        items = [{"id": i["id"], "title": title(i, self.lang), "group": self.group_name(i.get("group"), news),
                   "created": int(when(i)), "new": i["id"] in new}
                  for i in news.get("items", []) if i.get("group") in groups][:30]
         self.bus.emit(message.response({"items": items}))
@@ -454,14 +464,15 @@ class AboutEmkaySkill(OVOSSkill):
         else:
             sure, item = 0.9, items[0]
         self.bus.emit(message.reply("ovos.common_reading.search.response", {
-            "skill_id": self.skill_id, "content_id": str(item["id"]), "title": item.get("title", ""),
+            "skill_id": self.skill_id, "content_id": str(item["id"]), "title": title(item, lang),
             "collection": "Emkay", "confidence": round(sure, 2)}))
 
     def handle_read_fetch(self, message: Message):
         """The announcement, a sentence at a time; it is heard then."""
         news = self.news() or {}
         item = next((i for i in news.get("items", []) if str(i.get("id")) == str(message.data.get("content_id"))), {})
-        text = spoken(item, message.data.get("lang") or self.lang) or item.get("title", "")
+        lang = message.data.get("lang") or self.lang
+        text = spoken(item, lang) or title(item, lang)
         paragraphs = [s.strip() + "." for s in text.rstrip(".").split(". ") if s.strip()]
         if item:
             self.heard.hear([item["id"]])

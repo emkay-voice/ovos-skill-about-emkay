@@ -26,7 +26,8 @@ NEWS = {
     "items": [
         {"id": 3, "group": "ideas", "title": "A bigger face 😀", "created": iso(1)},
         {"id": 2, "group": "announcements", "title": "Emkay Blocks is here", "created": iso(2),
-         "speak": {"en": "Emkay Blocks is here.", "da": "Emkay Blocks er her.", "pt-PT": "Chegou."}},
+         "speak": {"en": "Emkay Blocks is here.", "da": "Emkay Blocks er her.", "pt-PT": "Chegou."},
+         "titles": {"da": "Emkay Blocks er her"}},
         {"id": 1, "group": "announcements", "title": "Welcome", "created": iso(90)},
         {"id": 4, "group": "brand-new", "title": "Something", "created": iso(1)},
     ],
@@ -136,3 +137,9 @@ def test_read_the_news_from_emkay_only_when_emkay_is_named(skill):
     skill.handle_read_fetch(Message("x", {"content_id": "2", "lang": "da-DK"}))
     assert sent[-1].data["paragraphs"] == ["Emkay Blocks er her."]
     assert 2 in skill.heard.heard
+
+
+def test_a_title_in_the_language_when_the_post_gives_one_without_emoji():
+    assert news.title(NEWS["items"][1], "da-DK") == "Emkay Blocks er her"
+    assert news.title(NEWS["items"][1], "de-DE") == "Emkay Blocks is here"
+    assert news.title(NEWS["items"][0], "da-DK") == "A bigger face"
