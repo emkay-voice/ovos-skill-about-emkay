@@ -1,4 +1,4 @@
-# <img src='gui/images/emkay.png' width='50' height='50' style='vertical-align:bottom'/> About Emkay
+# <img src='icon.png' card_color='#22a7f0' width='50' height='50' style='vertical-align:bottom'/> About Emkay
 
 An [OpenVoiceOS](https://openvoiceos.org) skill: who the assistant is and
 where it comes from. It answers the questions
