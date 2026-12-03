@@ -23,5 +23,8 @@
  "settings.news_follow_skill-development": "Desenvolupament de skills",
  "settings.news_follow_plugins-voices": "Connectors i veus",
  "settings.news_follow_translations": "Traduccions",
- "settings.news_follow_show-and-tell": "Ensenya-ho"
+ "settings.news_follow_show-and-tell": "Ensenya-ho",
+ "settings.section.Telling about Emkay": "Quan l'Emkay parla de si mateix",
+ "settings.offer_next": "Després d'un capítol, oferir el següent",
+ "settings.scene_pause": "Pausa entre les escenes (segons)"
 }

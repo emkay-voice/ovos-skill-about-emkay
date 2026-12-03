@@ -25,6 +25,23 @@
         ]
       },
       {
+        "name": "Telling about Emkay",
+        "fields": [
+          {
+            "name": "offer_next",
+            "type": "checkbox",
+            "label": "After a chapter, offer the next one",
+            "value": "true"
+          },
+          {
+            "name": "scene_pause",
+            "type": "number",
+            "label": "Pause between the scenes (seconds)",
+            "value": "1"
+          }
+        ]
+      },
+      {
         "name": "News from Emkay",
         "fields": [
           {

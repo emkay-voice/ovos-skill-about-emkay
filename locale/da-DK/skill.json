@@ -6,13 +6,15 @@
   "license": "Apache-2.0",
   "author": "emkay-voice",
   "name": "Om Emkay",
-  "description": "Hvem Emkay er, og hvor den kommer fra: Mycrofts Mark 1 og Mark 2, OpenVoiceOS-fællesskabet og Emkay selv, med logoerne på skærmen.",
+  "description": "Emkay fortæller roligt om sig selv i korte scener med levende billeder: hvor han kommer fra (Mycrofts Mark 1 og Mark 2, OpenVoiceOS), hvordan han passer på dit privatliv, og hvordan en browser kan være en assistent.",
   "examples": [
     "Hvem er du?",
     "Fortæl mig om dig selv",
+    "Fortæl mig din historie",
+    "Hvordan passer du på mit privatliv?",
+    "Hvordan kan du køre i en browser?",
     "Hvorfor hedder du Emkay?",
-    "Hvad er OpenVoiceOS?",
-    "Hvad var Mycroft?"
+    "Hvad er nyt i Emkay?"
   ],
   "tags": [
     "personality",

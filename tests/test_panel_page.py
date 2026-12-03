@@ -48,7 +48,8 @@ def test_the_page_speaks_every_language_it_is_written_in():
     keys = set(files["en-US"])
     meta = json.loads((ROOT / "settingsmeta.json").read_text(encoding="utf-8"))["skillMetadata"]["sections"]
     settings = {f"settings.{f['name']}" for s in meta for f in s["fields"] if f["name"].startswith("news_")}
-    settings |= {"settings.section.News from Emkay"}
+    settings |= {"settings.section.News from Emkay", "settings.section.Telling about Emkay",
+                 "settings.offer_next", "settings.scene_pause"}
     used = set().union(*map(labels, PAGE["blocks"])) | {PAGE["title"]}
     assert used | settings == keys
     assert EMKAY <= set(files)
@@ -60,12 +61,13 @@ def test_the_page_speaks_every_language_it_is_written_in():
 
 def test_the_story_is_told_with_its_pictures():
     parts = skill.story("da-dk", FACTS)
-    assert [p["title"] for p in parts] == ["Mycroft", "Mark 1", "Mark 2", "OpenVoiceOS", "Emkay"]
-    assert "Emkay" in parts[-1]["text"] and "{" not in parts[-1]["text"]
+    assert [p["title"] for p in parts] == ["Mycroft", "Mark 1", "Mark 2", "M K", "2023", "OpenVoiceOS",
+                                           "Emkay", "GitHub"]
+    assert "Andreas Lorensen" in parts[6]["text"] and "{" not in parts[6]["text"]
     for part in parts:
         assert "image" not in part or (ROOT / "gui" / "images" / part["image"]).is_file()
-    # there is no free picture of the Mark 2 yet (CREDITS.md)
-    assert "image" not in parts[2]
+    # there is no free picture of the Mark 2 yet (CREDITS.md): it is drawn
+    assert "image" not in parts[2] and parts[1]["image"] == "mark1.jpg"
 
 
 @pytest.mark.parametrize("lang, folder", [("da-dk", "da-dk"), ("de-at", "de-de"), ("xx-yy", "en-us"), ("", "en-us")])
@@ -80,4 +82,4 @@ def test_the_skill_answers_the_pages_question():
     me = SimpleNamespace(bus=SimpleNamespace(emit=sent.append), lang="en-us", facts=FACTS)
     skill.AboutEmkaySkill.handle_page_story(me, Message("ovos.about-emkay.story"))
     assert sent and sent[0].msg_type == "ovos.about-emkay.story.response"
-    assert [p["id"] for p in sent[0].data["parts"]][0] == "story_mycroft"
+    assert [p["id"] for p in sent[0].data["parts"]][0] == "mycroft"

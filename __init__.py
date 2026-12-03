@@ -2,10 +2,20 @@
 
 Emkay's own version of ovos-skill-personal. It answers the same questions,
 with the same intents and translations (taken from ovos-skill-personal,
-Apache-2.0), but as Emkay, and it tells the story behind the name: Mycroft's
-Mark 1 and Mark 2 (MK1, MK2), the OpenVoiceOS community that carried the
-work on, and Emkay, OpenVoiceOS in a browser. While it talks, the screen
-shows the logo of the part it is talking about.
+Apache-2.0), but as Emkay.
+
+"Tell me about yourself" is told calmly, in short scenes, with a moving
+picture for each (scenes.py, drawing.py), in three chapters you can also
+ask for directly:
+
+- where I come from: Mycroft, the Mark 1 and Mark 2 (MK1, MK2), the
+  OpenVoiceOS community that carried the work on, and Emkay;
+- it's you who decides: privacy, with what is true on this device right now
+  (where it hears, speaks and thinks, how often it was on the internet today);
+- how can a browser be an assistant: the page comes down once and runs here.
+
+"Next", "back", "again" and "stop" work while he tells; after a chapter he
+offers the next one (offer_next in the settings).
 
 It also tells what is new in Emkay Discussions ("what's new in Emkay?"),
 in the groups the person follows, and reads the announcements for the
@@ -22,7 +32,10 @@ Settings (as in ovos-skill-personal):
 (Where it was born, Denmark, is in each language's dialog, so it reads
 right in every language.)
 """
+import base64
 import json
+import sys
+import threading
 import time
 import unicodedata
 from datetime import datetime
@@ -35,16 +48,25 @@ from ovos_bus_client.message import Message
 from ovos_utils import classproperty
 from ovos_utils.process_utils import RuntimeRequirements
 from ovos_workshop.decorators import intent_handler
-from ovos_workshop.skills import OVOSSkill
 
-#: the story, in order: (dialog, picture, title on the screen)
-STORY = (
-    ("story_mycroft", "mycroft.png", "Mycroft"),
-    ("story_mark1", "mark1.png", "Mark 1"),
-    ("story_mark2", "mark2.png", "Mark 2"),
-    ("story_ovos", "ovos.png", "OpenVoiceOS"),
-    ("story_emkay", "emkay.png", "Emkay"),
-)
+try:
+    from ovos_workshop.skills.converse import ConversationalSkill
+except ImportError:                                  # older ovos-workshop
+    from ovos_workshop.skills import OVOSSkill as ConversationalSkill
+
+try:
+    from .drawing import frame
+    from .scenes import CHAPTERS, SCENES, told as scenes_told
+except ImportError:                                  # pytest imports the repository root as a plain module
+    from ovos_skill_about_emkay.drawing import frame
+    from ovos_skill_about_emkay.scenes import CHAPTERS, SCENES, told as scenes_told
+
+#: how often a moving picture gets a new frame (seconds)
+FRAME_SECONDS = 0.25
+#: the pause between two scenes (seconds), unless scene_pause is set
+PAUSE = 1.0
+#: what is said while he tells, and what it does
+COMMANDS = ("next", "back", "again")
 
 
 #: the skill's own folder: its dialogs and pictures
@@ -61,7 +83,7 @@ def story_folder(lang: str) -> Path:
         return folders[lang]
     base = lang.split("-")[0]
     for name, path in sorted(folders.items()):
-        if name.split("-")[0] == base and (path / "story_mycroft.dialog").is_file():
+        if name.split("-")[0] == base and (path / "origin_mycroft.dialog").is_file():
             return path
     return folders["en-us"]
 
@@ -74,20 +96,26 @@ def first_line(path: Path) -> str:
     return ""
 
 
+#: the titles of the story's parts on the control panel's page
+TITLES = {"mycroft": "Mycroft", "mark1": "Mark 1", "mark2": "Mark 2", "mk": "M K",
+          "closed": "2023", "ovos": "OpenVoiceOS", "emkay": "Emkay", "open": "GitHub"}
+
+
 def story(lang: str, facts: dict) -> list[dict]:
-    """The five parts of the story, each with the picture it shows (or
-    none), for the control panel's page."""
+    """Where I come from, a part per scene with the picture it shows (if
+    it has one), for the control panel's page."""
     folder = story_folder(lang)
     parts = []
-    for dialog, image, title in STORY:
+    for scene_id, dialog, visual in SCENES["origin"]:
         path = folder / f"{dialog}.dialog"
         if not path.is_file():
             path = story_folder("en-us") / f"{dialog}.dialog"
         text = first_line(path)
         for key, value in facts.items():
             text = text.replace("{" + key + "}", str(value))
-        part = {"id": dialog, "title": title, "text": text}
-        if (HERE / "gui" / "images" / image).is_file():
+        part = {"id": scene_id, "title": TITLES[scene_id], "text": text}
+        image = visual.get("photo") or visual.get("logo")
+        if image and (HERE / "gui" / "images" / image).is_file():
             part["image"] = image
         parts.append(part)
     return parts
@@ -212,6 +240,31 @@ def group_names(lang: str) -> dict:
     return dict(line.split(",", 1) for line in lines if "," in line)
 
 
+def where_from_module(module: str) -> str:
+    """device, browser or server, from a speech plugin's name (when there is
+    no ovos-skill-guardian to ask)."""
+    module = (module or "").lower()
+    if "browser" in module:
+        return "browser"
+    if "server" in module or "remote" in module:
+        return "server"
+    return "device"
+
+
+def stored_mb():
+    """How much this browser keeps for Emkay (models, skills, the page), in
+    MB; None outside a browser or when the browser will not say."""
+    if sys.platform != "emscripten":
+        return None
+    try:
+        import js
+        from pyodide.ffi import run_sync
+        estimate = run_sync(js.navigator.storage.estimate())
+        return float(estimate.usage) / 1e6
+    except Exception:
+        return None
+
+
 class Heard:
     """The threads heard on this device, and the ones it already said there
     is news about at start: a small JSON file in the skill's own folder."""
@@ -235,7 +288,21 @@ class Heard:
         self.save()
 
 
-class AboutEmkaySkill(OVOSSkill):
+class AboutEmkaySkill(ConversationalSkill):
+
+    def __init__(self, *args, **kwargs):
+        # before OVOSSkill's own setup: OVOS may ask can_converse early
+        self._telling = False             # a chapter is being told
+        self._command = None              # next, back, again or stop, said while he tells
+        self._woken = threading.Event()   # ... cutting the pause between scenes short
+        self._film = None                 # the picture on the screen and when it began
+        self._film_id = 0
+        self._film_lock = threading.Lock()
+        self._last_frame = None
+        self._gui_shown = False
+        self._screen = None               # is there a screen? (asked once a telling)
+        self._clock = time.monotonic      # the tests use their own
+        super().__init__(*args, **kwargs)
 
     def initialize(self):
         # the control panel's page (controlpanel.json) asks for the story
@@ -327,13 +394,237 @@ class AboutEmkaySkill(OVOSSkill):
 
     @intent_handler("story.intent")
     def handle_story(self, message: Message):
-        """The whole story, one part per picture. Languages without the story
-        (only the questions above are translated everywhere) get who_am_i."""
-        if not self.dialog_renderer or "story_mycroft" not in self.dialog_renderer.templates:
+        """Who I am, and which of the three chapters you want to hear.
+        Languages without the chapters (only the questions above are
+        translated everywhere) get who_am_i."""
+        if not self._has("intro"):
             return self.handle_who_are_you(message)
-        for dialog, image, title in STORY:
-            self.say(dialog, image, title, wait=True)
-        self.gui.release()
+        facts = self.device_facts(message)
+        self._show({"kind": "face"})
+        answer = self.get_response("intro", self._data(facts))
+        if answer and self.voc_match(answer, "no") and not self._chapter_in(answer):
+            return self._end_screen()
+        self.tell_chapter(self._chapter_in(answer or "") or "origin", facts)
+
+    @intent_handler("origin.intent")
+    def handle_origin(self, message: Message):
+        self.tell_chapter("origin", self.device_facts(message))
+
+    @intent_handler("privacy.intent")
+    def handle_privacy(self, message: Message):
+        self.tell_chapter("privacy", self.device_facts(message))
+
+    @intent_handler("browser.intent")
+    def handle_browser(self, message: Message):
+        self.tell_chapter("browser", self.device_facts(message))
+
+    # -- telling a chapter ---------------------------------------------------
+
+    def _has(self, dialog):
+        return bool(self.dialog_renderer and dialog in self.dialog_renderer.templates)
+
+    def _chapter_in(self, utterance):
+        for chapter in CHAPTERS:
+            if self.voc_match(utterance, f"chapter_{chapter}"):
+                return chapter
+        return None
+
+    def _data(self, facts, **more):
+        return {**self.facts, **{k: v for k, v in facts.items() if k in ("calls", "skills")},
+                "mb": round(facts["stored_mb"]) if facts.get("stored_mb") is not None else "", **more}
+
+    def _setting(self, key, default):
+        value = self.settings.get(key)
+        return default if value in (None, "") else value
+
+    def tell_chapter(self, chapter: str, facts: dict):
+        """Tell `chapter`, scene by scene; then offer the next one not told
+        yet (once each), unless offer_next is off."""
+        told = set()
+        self._telling = True
+        try:
+            while chapter:
+                told.add(chapter)
+                if not self._tell_scenes(scenes_told(chapter, facts), facts):
+                    return
+                left = [c for c in CHAPTERS if c not in told]
+                offer = str(self._setting("offer_next", True)).lower() in ("true", "1", "yes", "on")
+                if not left or not offer:
+                    if not left:
+                        self.speak_dialog("told_all", self.facts, wait=True)
+                    return
+                self._show({"kind": "face"})
+                name = self.dialog_renderer.render(f"chapter_{left[0]}", self.facts)
+                chapter = left[0] if self.ask_yesno("offer_next", {"chapter": name}) == "yes" else None
+        finally:
+            self._telling = False
+            self._end_screen()
+            self._screen = None
+
+    def _tell_scenes(self, rows, facts) -> bool:
+        """The scenes, each with its picture, a pause after; "next", "back"
+        and "again" move about, "stop" ends. False when stopped."""
+        pause = float(self._setting("scene_pause", PAUSE))
+        i = 0
+        while i < len(rows):
+            scene = rows[i]
+            self._command = None
+            self._woken.clear()
+            self._keep_active()
+            self._show(scene["visual"], facts)
+            self.speak_dialog(scene["dialog"], self._data(facts), wait=True)
+            if self._command is None:
+                self._woken.wait(pause)
+            command = self._command
+            if command == "stop":
+                return False
+            if command == "back":
+                i = max(0, i - 1)
+            elif command != "again":
+                i += 1
+        return True
+
+    # what is said while he tells: next, back, again (stop is OVOS' own)
+
+    def _command_in(self, utterance):
+        for name in COMMANDS:
+            if self.voc_match(utterance, name):
+                return name
+        return None
+
+    def can_converse(self, message=None):
+        if not self._telling or message is None:
+            return False
+        return any(self._command_in(u) for u in message.data.get("utterances") or [])
+
+    def converse(self, message=None):
+        if not self._telling or message is None:
+            return False
+        for utterance in message.data.get("utterances") or []:
+            command = self._command_in(utterance)
+            if command:
+                self._interrupt(command)
+                return True
+        return False
+
+    def _interrupt(self, command):
+        self._command = command
+        self.bus.emit(Message("mycroft.audio.speech.stop"))
+        self._woken.set()
+
+    def can_stop(self, message=None):
+        return self._telling
+
+    def stop(self):
+        if not self._telling:
+            return False
+        self._interrupt("stop")
+        return True
+
+    def _keep_active(self):
+        """What is said goes here first (next, back, again) while he tells."""
+        activate = getattr(self, "activate", None)
+        if activate:
+            try:
+                activate()
+            except Exception:
+                pass
+
+    # -- what is true on this device -----------------------------------------
+
+    def device_facts(self, message: Message = None) -> dict:
+        """What the privacy and browser chapters tell about this device, as
+        far as it is known; what is not known is left out (and so are the
+        scenes about it). Asked from a satellite (another session), he
+        thinks in the house, and the house's own speech says nothing about
+        the device you talk to."""
+        facts = {}
+        session = ((message.context if message else {}) or {}).get("session") or {}
+        if session.get("session_id", "default") != "default":
+            facts["thinks"] = "home"
+            return facts
+        facts["thinks"] = "device"
+        status = self._ask("ovos.guardian.status")
+        if status:
+            for key in ("hears", "speaks"):
+                if status.get(key) in ("device", "browser", "server"):
+                    facts[key] = status[key]
+            facts["local_only"] = status.get("local") == "on"
+        else:
+            facts["hears"] = where_from_module((self.config_core.get("stt") or {}).get("module", ""))
+            facts["speaks"] = where_from_module((self.config_core.get("tts") or {}).get("module", ""))
+        network = self._ask("ovos.guardian.network", {"period": "today", "limit": 1})
+        if network and network.get("has_log"):
+            facts["calls"] = int(network.get("total") or 0)
+        skills = self._ask("skillmanager.list", answer="mycroft.skills.list")
+        if skills:
+            facts["skills"] = len(skills)
+        stored = stored_mb()
+        if stored is not None:
+            facts["stored_mb"] = stored
+        return facts
+
+    def _ask(self, msg_type, data=None, answer=None, timeout=1.5):
+        try:
+            reply = self.bus.wait_for_response(Message(msg_type, data or {}),
+                                               answer or f"{msg_type}.response", timeout=timeout)
+        except Exception:
+            return None
+        return reply.data if reply else None
+
+    # -- the moving picture --------------------------------------------------
+
+    def _show(self, visual: dict, facts: dict = None):
+        """Show a scene's picture: Emkay's own face (the screen let go, so
+        his face talks), or the drawing, a few frames a second."""
+        if self._screen is None:
+            self._screen = bool(self.gui.connected)   # asked once a telling: it asks the bus
+        if not self._screen:
+            return
+        if visual["kind"] == "face":
+            with self._film_lock:
+                self._film_id += 1
+                self._film = None
+            if self._gui_shown:
+                self._gui_shown = False
+                self._last_frame = None
+                self.gui.release()
+            return
+        with self._film_lock:
+            self._film_id += 1
+            self._film = {"id": self._film_id, "visual": visual, "facts": facts or {},
+                          "start": self._clock()}
+        self.gui["title"] = ""
+        self.gui["caption"] = ""
+        self.gui["fill"] = "PreserveAspectFit"
+        self.gui["background_color"] = "#000000"
+        self._next_frame(self._film_id)
+        if not self._gui_shown:
+            self.gui.show_page("SYSTEM_ImageFrame", override_idle=True)
+            self._gui_shown = True
+
+    def _next_frame(self, film_id):
+        with self._film_lock:
+            film = self._film
+            if not film or film["id"] != film_id:
+                return
+            svg = frame(film["visual"], self._clock() - film["start"], film["facts"])
+        data = "data:image/svg+xml;base64," + base64.b64encode(svg.encode("utf-8")).decode("ascii")
+        if data != self._last_frame:
+            self._last_frame = data
+            self.gui["image"] = data
+        timer = threading.Timer(FRAME_SECONDS, self._next_frame, (film_id,))
+        timer.daemon = True
+        timer.start()
+
+    def _end_screen(self):
+        with self._film_lock:
+            self._film_id += 1
+            self._film = None
+        if self._gui_shown:
+            self._gui_shown = False
+            self._last_frame = None
+            self.gui.release()
 
     @intent_handler("what_is_mycroft.intent")
     def handle_what_is_mycroft(self, message: Message):

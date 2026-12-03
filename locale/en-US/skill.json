@@ -6,13 +6,15 @@
   "license": "Apache-2.0",
   "author": "emkay-voice",
   "name": "About Emkay",
-  "description": "Who Emkay is and where it comes from: Mycroft's Mark 1 and Mark 2, the OpenVoiceOS community, and Emkay itself, with the logos on the screen.",
+  "description": "Emkay tells about himself, calmly, in short scenes with moving pictures: where he comes from (Mycroft's Mark 1 and Mark 2, OpenVoiceOS), how he looks after your privacy, and how a web browser can be an assistant.",
   "examples": [
     "Who are you?",
     "Tell me about yourself",
+    "Tell me your story",
+    "How do you protect my privacy?",
+    "How can you run in a browser?",
     "Why are you called Emkay?",
-    "What is OpenVoiceOS?",
-    "What was Mycroft?"
+    "What's new in Emkay?"
   ],
   "tags": [
     "personality",

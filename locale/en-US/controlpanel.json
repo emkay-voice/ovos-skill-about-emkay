@@ -23,5 +23,8 @@
  "settings.news_follow_skill-development": "Skill Development",
  "settings.news_follow_plugins-voices": "Plugins and Voices",
  "settings.news_follow_translations": "Translations",
- "settings.news_follow_show-and-tell": "Show and tell"
+ "settings.news_follow_show-and-tell": "Show and tell",
+ "settings.section.Telling about Emkay": "Telling about Emkay",
+ "settings.offer_next": "After a chapter, offer the next one",
+ "settings.scene_pause": "Pause between the scenes (seconds)"
 }

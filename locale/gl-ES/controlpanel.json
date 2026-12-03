@@ -23,5 +23,8 @@
  "settings.news_follow_skill-development": "Desenvolvemento de skills",
  "settings.news_follow_plugins-voices": "Complementos e voces",
  "settings.news_follow_translations": "Traducións",
- "settings.news_follow_show-and-tell": "Amosa o teu"
+ "settings.news_follow_show-and-tell": "Amosa o teu",
+ "settings.section.Telling about Emkay": "Cando Emkay fala de si mesmo",
+ "settings.offer_next": "Despois dun capítulo, ofrecer o seguinte",
+ "settings.scene_pause": "Pausa entre as escenas (segundos)"
 }

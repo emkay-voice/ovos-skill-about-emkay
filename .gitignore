@@ -3,3 +3,7 @@ dist/
 *.egg-info/
 __pycache__/
 .venv/
+
+# tools/make_video.py: Piper voices and the videos it makes
+voices/
+video/

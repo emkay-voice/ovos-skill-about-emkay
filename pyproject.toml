@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ovos-skill-about-emkay"
-version = "0.1.0a6"
-description = "OpenVoiceOS skill: who Emkay is and where it comes from (Mycroft's Mark 1 and Mark 2, OpenVoiceOS), with the logos on the screen – and what is new in Emkay"
+version = "0.1.0a7"
+description = "OpenVoiceOS skill: Emkay tells about himself in short animated scenes – where he comes from (Mycroft, OpenVoiceOS), privacy, and how a browser can be an assistant – and what is new in Emkay"
 readme = "README.md"
 license = {text = "Apache-2.0"}
 authors = [{name = "emkay-voice"}]
