@@ -23,5 +23,8 @@
  "settings.news_follow_skill-development": "Skillen garapena",
  "settings.news_follow_plugins-voices": "Pluginak eta ahotsak",
  "settings.news_follow_translations": "Itzulpenak",
- "settings.news_follow_show-and-tell": "Erakutsi zurea"
+ "settings.news_follow_show-and-tell": "Erakutsi zurea",
+ "settings.section.Telling about Emkay": "Emkayk bere buruaz hitz egiten duenean",
+ "settings.offer_next": "Kapitulu baten ondoren, hurrengoa eskaini",
+ "settings.scene_pause": "Eszenen arteko etenaldia (segundoak)"
 }

@@ -4,11 +4,13 @@ An [OpenVoiceOS](https://openvoiceos.org) skill: who the assistant is and
 where it comes from. It answers the questions
 [ovos-skill-personal](https://github.com/OpenVoiceOS/ovos-skill-personal)
 answers ("who are you", "who made you", "when were you born" …), but as
-Emkay, and it tells the story behind the name, with the logo of each part on
-the screen while it talks.
+Emkay – and it tells about itself, calmly, in short scenes with a moving
+picture for each.
 
 It is made for [Emkay](https://github.com/emkay-voice/emkay), OpenVoiceOS in
 the browser, and takes the place of ovos-skill-personal there.
+
+![Every scene's picture](docs/scenes.png)
 
 ## Usage
 
@@ -21,18 +23,41 @@ the browser, and takes the place of ovos-skill-personal there.
 "What is OpenVoiceOS?"         "Hvad er OpenVoiceOS?"
 ```
 
-"Tell me about yourself" tells the whole story, in five parts:
+"Tell me about yourself" says who it is and asks which of three chapters
+you want to hear. Each can also be asked for directly:
 
-1. **Mycroft**: in 2015 Mycroft AI, a small company in Kansas, set out to
-   build an open source voice assistant.
-2. **Mark 1**: its first device, funded on Kickstarter, reached its
-   backers in 2016.
-3. **Mark 2**: in 2018 Mycroft launched the Mark 2, with a touch screen and
-   a face. The two were known as MK1 and MK2.
-4. **OpenVoiceOS**: when Mycroft AI closed in 2023, the OpenVoiceOS
-   community carried the work on.
-5. **Emkay**: OpenVoiceOS in a web browser. M K, after the Mark 1 and the
-   Mark 2.
+```
+"Tell me your story"                     "Fortæl mig din historie"
+"How do you protect my privacy?"         "Hvordan passer du på mit privatliv?"
+"How can you run in a browser?"          "Hvordan kan du køre i en browser?"
+```
+
+1. **Where I come from**: a timeline drawing itself year by year – Mycroft
+   AI in 2015, the Mark 1 (2016), the Mark 2 with its face (2018), MK1 and
+   MK2 becoming M K and then Emkay's eyes, the OpenVoiceOS community carrying
+   it on after 2023, and Emkay, everything open on GitHub.
+2. **It's you who decides** (privacy): two houses – in one the voice goes out
+   to a cloud and a data centre, in the other it all goes round inside the
+   house. Then what is true on *this* device right now: where it hears,
+   speaks and thinks (on the device, at the house's Emkay Home, or a server
+   someone chose), how many times it was on the internet today and whether
+   local only is on – asked from
+   [ovos-skill-guardian](https://github.com/emkay-voice/ovos-skill-guardian)
+   when it is installed. A scene whose facts are not known is left out, so
+   it never promises more than is true.
+3. **How can a browser be an assistant?**: the browser is a program on the
+   device; the page comes down once like a parcel and unpacks into
+   OpenVoiceOS, ears, voice and skills; a cookbook delivered once; what is
+   kept on the device; and, when its speech is on the device: "put it in
+   flight mode and ask me what time it is".
+
+While it tells, "next", "back", "again" and "stop" work. After a chapter it
+offers the next one, once (`offer_next`).
+
+The pictures are drawn in code as SVG (`drawing.py`) and sent a few times a
+second to the system image page, so they move on every screen. Speech is
+the device's own voice, and there are no video or sound files: the four
+pictures it has (the Mark 1 photo and three logos) are 28 kB together.
 
 ## News from Emkay
 
@@ -80,12 +105,12 @@ device, in the skill's own folder (`news_heard.json`), and is sent nowhere.
 ## Why a skill of its own
 
 ovos-skill-personal's answers come from a few settings (creator, year,
-place). A whole story with pictures, in every language, is content rather
+place). Whole chapters with pictures, in every language, are content rather
 than settings, and it is Emkay's content, so it belongs in a skill of its
 own, as Neon has its own personal skill. The intents and their translations
 are ovos-skill-personal's (Apache-2.0, thanks to the OpenVoiceOS community
 and its translators), so the same questions work in every language
-ovos-skill-personal knows. The story and Emkay's own questions are in
+ovos-skill-personal knows. The chapters and Emkay's own questions are in
 every language Emkay ships (English, Danish, German, Dutch, French,
 Spanish, Italian, Portuguese, Catalan, Galician and Basque); a language
 without them answers "tell me about yourself" with who it is.
@@ -99,14 +124,33 @@ While it talks, the screen shows the logo of the organisation it talks
 about, the way a news programme does, and a photo of the device:
 Mycroft's logo, the Mark 1, the OpenVoiceOS logo and Emkay's own. Where
 each comes from and its license: [CREDITS.md](CREDITS.md). There is no
-free picture of the finished Mark 2 yet; that part shows its name until
-`gui/images/mark2.png` is there.
+free picture of the finished Mark 2 yet, so it is drawn: a screen with a
+face on a stand.
+
+`python tools/draw.py` draws the sheet of every scene above (`docs/scenes.png`).
+
+## A video to share
+
+The same scenes can become a video, for the net and for show and tell:
+Emkay's own Piper voice, subtitles, his face talking, the same pictures.
+
+```bash
+python tools/make_video.py da                    # all three chapters, Danish
+python tools/make_video.py en --chapter privacy  # one chapter
+python tools/make_video.py en --frames 3,40      # a few test stills
+```
+
+It needs `piper-tts numpy soundfile pillow cairosvg`, ffmpeg and the Piper
+voice in `voices/` (see the top of `tools/make_video.py`), and writes
+`video/about-emkay-<lang>.mp4`. The video tells what is true for Emkay as it
+comes – everything on the device – and leaves out a device's own numbers. It
+is not part of the installed skill.
 
 ## In the control panel
 
 Installed where [ovos-control-panel](https://github.com/OpenVoiceOS/ovos-control-panel)
 runs, the skill adds an **About Emkay** page to its menu, right after the
-panel's own About. It shows the same story, in the device's language, with
+panel's own About. It shows the first chapter, where Emkay comes from, in the device's language, with
 the same pictures, and the name, maker and year from the settings below.
 Under the story are the news from the groups you follow, new and heard, each
 with a button that reads it aloud.
@@ -127,6 +171,8 @@ ovos-control-panel 0.0.1a81 or newer.
 | `assistant_name` | Emkay |
 | `creator` | Andreas Lorensen |
 | `year_of_birth` | 2026 |
+| `offer_next` | on: after a chapter, offer the next one |
+| `scene_pause` | 1: seconds between the scenes |
 | `news_follow_<group>` | a checkbox per group in Discussions: `announcements` on, the others off |
 | `news_at_start` | off: say when there is news, when Emkay starts |
 

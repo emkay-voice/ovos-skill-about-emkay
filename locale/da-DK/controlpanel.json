@@ -23,5 +23,8 @@
  "settings.news_follow_skill-development": "Skill-udvikling",
  "settings.news_follow_plugins-voices": "Plugins og stemmer",
  "settings.news_follow_translations": "Oversættelser",
- "settings.news_follow_show-and-tell": "Vis og fortæl"
+ "settings.news_follow_show-and-tell": "Vis og fortæl",
+ "settings.section.Telling about Emkay": "Når Emkay fortæller om sig selv",
+ "settings.offer_next": "Tilbyd næste kapitel, når et er slut",
+ "settings.scene_pause": "Pause mellem scenerne (sekunder)"
 }

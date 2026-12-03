@@ -23,5 +23,8 @@
  "settings.news_follow_skill-development": "Skills maken",
  "settings.news_follow_plugins-voices": "Plugins en stemmen",
  "settings.news_follow_translations": "Vertalingen",
- "settings.news_follow_show-and-tell": "Laat het zien"
+ "settings.news_follow_show-and-tell": "Laat het zien",
+ "settings.section.Telling about Emkay": "Als Emkay over zichzelf vertelt",
+ "settings.offer_next": "Na een hoofdstuk het volgende aanbieden",
+ "settings.scene_pause": "Pauze tussen de scènes (seconden)"
 }

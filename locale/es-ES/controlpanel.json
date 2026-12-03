@@ -23,5 +23,8 @@
  "settings.news_follow_skill-development": "Desarrollo de skills",
  "settings.news_follow_plugins-voices": "Plugins y voces",
  "settings.news_follow_translations": "Traducciones",
- "settings.news_follow_show-and-tell": "Enseña lo tuyo"
+ "settings.news_follow_show-and-tell": "Enseña lo tuyo",
+ "settings.section.Telling about Emkay": "Cuando Emkay habla de sí mismo",
+ "settings.offer_next": "Después de un capítulo, ofrecer el siguiente",
+ "settings.scene_pause": "Pausa entre las escenas (segundos)"
 }

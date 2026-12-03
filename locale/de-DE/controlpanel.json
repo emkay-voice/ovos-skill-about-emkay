@@ -23,5 +23,8 @@
  "settings.news_follow_skill-development": "Skill-Entwicklung",
  "settings.news_follow_plugins-voices": "Plugins und Stimmen",
  "settings.news_follow_translations": "Übersetzungen",
- "settings.news_follow_show-and-tell": "Zeigen und erzählen"
+ "settings.news_follow_show-and-tell": "Zeigen und erzählen",
+ "settings.section.Telling about Emkay": "Wenn Emkay von sich erzählt",
+ "settings.offer_next": "Nach einem Kapitel das nächste anbieten",
+ "settings.scene_pause": "Pause zwischen den Szenen (Sekunden)"
 }
