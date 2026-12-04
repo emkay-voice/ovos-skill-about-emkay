@@ -178,5 +178,6 @@ ovos-control-panel 0.0.1a81 or newer.
 
 ## License
 
-Apache-2.0. The intents and the translations of ovos-skill-personal's
-dialogs are from ovos-skill-personal (Apache-2.0).
+Apache-2.0. Made by [emkay-voice](https://github.com/emkay-voice), maintained by Andreas Lorensen.
+
+The intents and the translations of ovos-skill-personal's dialogs are from ovos-skill-personal (Apache-2.0).

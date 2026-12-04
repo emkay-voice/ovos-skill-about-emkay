@@ -30,6 +30,7 @@ test = ["pytest", "ovos-bus-client"]
 Homepage = "https://github.com/emkay-voice/ovos-skill-about-emkay"
 Issues = "https://github.com/emkay-voice/ovos-skill-about-emkay/issues"
 Emkay = "https://github.com/emkay-voice/emkay"
+Icon = "https://raw.githubusercontent.com/emkay-voice/ovos-skill-about-emkay/main/icon.png"
 
 [project.entry-points."opm.skill"]
 "ovos-skill-about-emkay.emkay-voice" = "ovos_skill_about_emkay:AboutEmkaySkill"
