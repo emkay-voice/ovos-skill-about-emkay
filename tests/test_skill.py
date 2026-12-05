@@ -132,7 +132,7 @@ def test_facts_from_a_satellite_say_it_thinks_at_home(skill):
 
 
 LANGS = ["en-US", "da-DK", "de-DE", "nl-NL", "fr-FR", "es-ES", "it-IT",
-         "pt-BR", "pt-PT", "ca-ES", "gl-ES", "eu-ES"]
+         "pt-BR", "pt-PT", "ca-ES", "gl-ES", "eu-ES", "sv-SE", "nb-NO"]
 
 
 @pytest.mark.parametrize("lang", LANGS)

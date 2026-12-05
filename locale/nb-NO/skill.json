@@ -1,0 +1,25 @@
+{
+  "skill_id": "ovos-skill-about-emkay.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-about-emkay",
+  "package_name": "ovos-skill-about-emkay",
+  "pip_spec": "ovos-skill-about-emkay",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Om Emkay",
+  "description": "Emkay forteller rolig om seg selv i korte scener med levende bilder: hvor han kommer fra (Mycrofts Mark 1 og Mark 2, OpenVoiceOS), hvordan han passer på personvernet ditt, og hvordan en nettleser kan være en assistent.",
+  "examples": [
+    "Hvem er du?",
+    "Fortell meg om deg selv",
+    "Fortell meg historien din",
+    "Hvordan passer du på personvernet mitt?",
+    "Hvordan kan du kjøre i en nettleser?",
+    "Hvorfor heter du Emkay?",
+    "Hva er nytt i Emkay?"
+  ],
+  "tags": [
+    "personality",
+    "persona",
+    "emkay"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-about-emkay/main/icon.png"
+}
