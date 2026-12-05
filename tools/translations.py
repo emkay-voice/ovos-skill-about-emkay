@@ -1,7 +1,8 @@
 """Writes Emkay's own intents and dialogs for the languages Emkay ships
 (its languages with at least 80% of OVOS' skills translated), next to the
-ones taken from ovos-skill-personal. English and Danish are written by
-hand in locale/; this file holds the rest, so they can be reviewed and
+ones taken from ovos-skill-personal. English, Danish, Swedish and Norwegian
+Bokmål are written by hand in locale/ (Swedish and Norwegian machine translated,
+emkay-voice/design#3); this file holds the rest, so they can be reviewed and
 corrected in one place. Run from the repository root:
 
     python tools/translations.py

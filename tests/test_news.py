@@ -33,7 +33,7 @@ NEWS = {
     ],
 }
 LANGS = ["en-US", "da-DK", "de-DE", "nl-NL", "fr-FR", "es-ES", "it-IT", "pt-BR", "pt-PT",
-         "ca-ES", "gl-ES", "eu-ES"]
+         "ca-ES", "gl-ES", "eu-ES", "sv-SE", "nb-NO"]
 
 
 def test_announcements_are_followed_until_told_otherwise():
