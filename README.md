@@ -1,4 +1,4 @@
-# <img src='icon.png' card_color='#22a7f0' width='50' height='50' style='vertical-align:bottom'/> About Emkay
+# <img src='https://raw.githubusercontent.com/emkay-voice/ovos-skill-about-emkay/main/icon.png' card_color='#22a7f0' width='50' height='50' style='vertical-align:bottom'/> About Emkay
 
 An [OpenVoiceOS](https://openvoiceos.org) skill: who the assistant is and
 where it comes from. It answers the questions
@@ -10,7 +10,7 @@ picture for each.
 It is made for [Emkay](https://github.com/emkay-voice/emkay), OpenVoiceOS in
 the browser, and takes the place of ovos-skill-personal there.
 
-![Every scene's picture](docs/scenes.png)
+![Every scene's picture](https://raw.githubusercontent.com/emkay-voice/ovos-skill-about-emkay/main/docs/scenes.png)
 
 ## Usage
 
@@ -123,7 +123,7 @@ questions. Emkay blacklists ovos-skill-personal for that reason.
 While it talks, the screen shows the logo of the organisation it talks
 about, the way a news programme does, and a photo of the device:
 Mycroft's logo, the Mark 1, the OpenVoiceOS logo and Emkay's own. Where
-each comes from and its license: [CREDITS.md](CREDITS.md). There is no
+each comes from and its license: [CREDITS.md](https://github.com/emkay-voice/ovos-skill-about-emkay/blob/main/CREDITS.md). There is no
 free picture of the finished Mark 2 yet, so it is drawn: a screen with a
 face on a stand.
 
