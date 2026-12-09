@@ -1,0 +1,39 @@
+{"utterance": "como consegues funcionar num navegador", "lang": "pt-PT", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "browser.intent", "machine_generated": true}
+{"utterance": "como consegues viver num navegador", "lang": "pt-PT", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "browser.intent", "machine_generated": true}
+{"utterance": "como pode um navegador ser um assistente", "lang": "pt-PT", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "browser.intent", "machine_generated": true}
+{"utterance": "porque te chamas emkay", "lang": "pt-PT", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "name_meaning.intent", "machine_generated": true}
+{"utterance": "o que significa o nome emkay", "lang": "pt-PT", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "name_meaning.intent", "machine_generated": true}
+{"utterance": "o que significa emkay", "lang": "pt-PT", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "name_meaning.intent", "machine_generated": true}
+{"utterance": "conta-me a tua história", "lang": "pt-PT", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "origin.intent", "machine_generated": true}
+{"utterance": "conta a tua história", "lang": "pt-PT", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "origin.intent", "machine_generated": true}
+{"utterance": "qual é a tua história", "lang": "pt-PT", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "origin.intent", "machine_generated": true}
+{"utterance": "fala-me da minha privacidade", "lang": "pt-PT", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "privacy.intent", "machine_generated": true}
+{"utterance": "fala-me da privacidade", "lang": "pt-PT", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "privacy.intent", "machine_generated": true}
+{"utterance": "como proteges a minha privacidade", "lang": "pt-PT", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "privacy.intent", "machine_generated": true}
+{"utterance": "fala-me sobre ti", "lang": "pt-PT", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "story.intent", "machine_generated": true}
+{"utterance": "fala sobre ti", "lang": "pt-PT", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "story.intent", "machine_generated": true}
+{"utterance": "diz-me quem és", "lang": "pt-PT", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "story.intent", "machine_generated": true}
+{"utterance": "O que é tu é?", "lang": "pt-PT", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "what_are_you.intent", "machine_generated": true}
+{"utterance": "O que é tu és?", "lang": "pt-PT", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "what_are_you.intent", "machine_generated": true}
+{"utterance": "O que é você é?", "lang": "pt-PT", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "what_are_you.intent", "machine_generated": true}
+{"utterance": "o que é o mycroft ai", "lang": "pt-PT", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "what_is_mycroft.intent", "machine_generated": true}
+{"utterance": "o que era mycroft", "lang": "pt-PT", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "what_is_mycroft.intent", "machine_generated": true}
+{"utterance": "fala-me do mycroft ai", "lang": "pt-PT", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "what_is_mycroft.intent", "machine_generated": true}
+{"utterance": "o que é o open voice os", "lang": "pt-PT", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "what_is_ovos.intent", "machine_generated": true}
+{"utterance": "o que é openvoiceos", "lang": "pt-PT", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "what_is_ovos.intent", "machine_generated": true}
+{"utterance": "fala-me do open voice os", "lang": "pt-PT", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "what_is_ovos.intent", "machine_generated": true}
+{"utterance": "o que há de novo no emkay", "lang": "pt-PT", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "whats_new.intent", "machine_generated": true}
+{"utterance": "o que há de novo no mk", "lang": "pt-PT", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "whats_new.intent", "machine_generated": true}
+{"utterance": "há novidades do emkay", "lang": "pt-PT", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "whats_new.intent", "machine_generated": true}
+{"utterance": "Quando é que tu foste criado?", "lang": "pt-PT", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "when_were_you_born.intent", "machine_generated": true}
+{"utterance": "Quando é que tu foste inventado?", "lang": "pt-PT", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "when_were_you_born.intent", "machine_generated": true}
+{"utterance": "Quando é que tu foste programado?", "lang": "pt-PT", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "when_were_you_born.intent", "machine_generated": true}
+{"utterance": "Onde é que tu foste criado?", "lang": "pt-PT", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "where_were_you_born.intent", "machine_generated": true}
+{"utterance": "Onde é que tu foste feito?", "lang": "pt-PT", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "where_were_you_born.intent", "machine_generated": true}
+{"utterance": "Onde é que tu foste inventado?", "lang": "pt-PT", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "where_were_you_born.intent", "machine_generated": true}
+{"utterance": "Quem é tu?", "lang": "pt-PT", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "who_are_you.intent", "machine_generated": true}
+{"utterance": "Quem é você?", "lang": "pt-PT", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "who_are_you.intent", "machine_generated": true}
+{"utterance": "Quem és tu?", "lang": "pt-PT", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "who_are_you.intent", "machine_generated": true}
+{"utterance": "Quem é que a criou?", "lang": "pt-PT", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "who_made_you.intent", "machine_generated": true}
+{"utterance": "Quem é que a fez?", "lang": "pt-PT", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "who_made_you.intent", "machine_generated": true}
+{"utterance": "Quem é que a inventou?", "lang": "pt-PT", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "who_made_you.intent", "machine_generated": true}

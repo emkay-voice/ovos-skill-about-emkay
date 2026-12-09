@@ -1,0 +1,35 @@
+{"utterance": "nola ibil zaitezke nabigatzaile batean", "lang": "eu-ES", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "browser.intent", "machine_generated": true}
+{"utterance": "nola bizi zaitezke nabigatzaile batean", "lang": "eu-ES", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "browser.intent", "machine_generated": true}
+{"utterance": "nola izan daiteke nabigatzaile bat laguntzaile", "lang": "eu-ES", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "browser.intent", "machine_generated": true}
+{"utterance": "zergatik duzu emkay izena", "lang": "eu-ES", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "name_meaning.intent", "machine_generated": true}
+{"utterance": "zer esan nahi du emkay izenak", "lang": "eu-ES", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "name_meaning.intent", "machine_generated": true}
+{"utterance": "nondik dator emkay izena", "lang": "eu-ES", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "name_meaning.intent", "machine_generated": true}
+{"utterance": "kontatu zure istorioa", "lang": "eu-ES", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "origin.intent", "machine_generated": true}
+{"utterance": "zein da zure istorioa", "lang": "eu-ES", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "origin.intent", "machine_generated": true}
+{"utterance": "kontatu zure historia", "lang": "eu-ES", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "origin.intent", "machine_generated": true}
+{"utterance": "hitz egin nire pribatutasunari buruz", "lang": "eu-ES", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "privacy.intent", "machine_generated": true}
+{"utterance": "hitz egin pribatutasunari buruz", "lang": "eu-ES", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "privacy.intent", "machine_generated": true}
+{"utterance": "nola babesten duzu nire pribatutasuna", "lang": "eu-ES", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "privacy.intent", "machine_generated": true}
+{"utterance": "hitz egin zuri buruz", "lang": "eu-ES", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "story.intent", "machine_generated": true}
+{"utterance": "esadazu nor zaren", "lang": "eu-ES", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "story.intent", "machine_generated": true}
+{"utterance": "aurkeztu zaitez", "lang": "eu-ES", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "story.intent", "machine_generated": true}
+{"utterance": "zer zara zu?", "lang": "eu-ES", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "what_are_you.intent", "machine_generated": true}
+{"utterance": "zer da mycroft ai", "lang": "eu-ES", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "what_is_mycroft.intent", "machine_generated": true}
+{"utterance": "zer zen mycroft", "lang": "eu-ES", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "what_is_mycroft.intent", "machine_generated": true}
+{"utterance": "hitz egin mycrofti buruz", "lang": "eu-ES", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "what_is_mycroft.intent", "machine_generated": true}
+{"utterance": "zer da open voice os", "lang": "eu-ES", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "what_is_ovos.intent", "machine_generated": true}
+{"utterance": "zer da openvoiceos", "lang": "eu-ES", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "what_is_ovos.intent", "machine_generated": true}
+{"utterance": "hitz egin openvoiceosi buruz", "lang": "eu-ES", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "what_is_ovos.intent", "machine_generated": true}
+{"utterance": "zer berri emkayn", "lang": "eu-ES", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "whats_new.intent", "machine_generated": true}
+{"utterance": "zer berri emkay", "lang": "eu-ES", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "whats_new.intent", "machine_generated": true}
+{"utterance": "zer berri mk", "lang": "eu-ES", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "whats_new.intent", "machine_generated": true}
+{"utterance": "noiz asmatu zintuzten?", "lang": "eu-ES", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "when_were_you_born.intent", "machine_generated": true}
+{"utterance": "noiz egin zintuzten?", "lang": "eu-ES", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "when_were_you_born.intent", "machine_generated": true}
+{"utterance": "noiz jaio zinen?", "lang": "eu-ES", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "when_were_you_born.intent", "machine_generated": true}
+{"utterance": "non asmatu zintuzten?", "lang": "eu-ES", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "where_were_you_born.intent", "machine_generated": true}
+{"utterance": "non egin zintuzten?", "lang": "eu-ES", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "where_were_you_born.intent", "machine_generated": true}
+{"utterance": "non jaio zinen?", "lang": "eu-ES", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "where_were_you_born.intent", "machine_generated": true}
+{"utterance": "nor zara zu?", "lang": "eu-ES", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "who_are_you.intent", "machine_generated": true}
+{"utterance": "nor izan zen asmatu zintuena?", "lang": "eu-ES", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "who_made_you.intent", "machine_generated": true}
+{"utterance": "nor izan zen egin zintuena?", "lang": "eu-ES", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "who_made_you.intent", "machine_generated": true}
+{"utterance": "nor izan zen programatu zintuena?", "lang": "eu-ES", "skill_id": "ovos-skill-about-emkay.emkay-voice", "intent_label": "who_made_you.intent", "machine_generated": true}
