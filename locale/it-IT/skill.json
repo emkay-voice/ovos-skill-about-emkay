@@ -1,0 +1,25 @@
+{
+  "skill_id": "ovos-skill-about-emkay.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-about-emkay",
+  "package_name": "ovos-skill-about-emkay",
+  "pip_spec": "ovos-skill-about-emkay",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Informazioni su Emkay",
+  "description": "Emkay racconta di sé, con calma, in brevi scene con immagini in movimento: da dove viene (il Mark 1 e il Mark 2 di Mycroft, OpenVoiceOS), come protegge la tua privacy e come un browser può essere un assistente.",
+  "examples": [
+    "Chi sei?",
+    "Parlami di te",
+    "Raccontami la tua storia",
+    "Come proteggi la mia privacy?",
+    "Come puoi funzionare in un browser?",
+    "Perché ti chiami Emkay?",
+    "Cosa c'è di nuovo in Emkay?"
+  ],
+  "tags": [
+    "personalità",
+    "persona",
+    "emkay"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-about-emkay/main/icon.png"
+}
