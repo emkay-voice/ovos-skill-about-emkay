@@ -28,7 +28,89 @@
   },
   {
    "type": "text",
-   "text": "aboutEmkay.more"
+   "text": "aboutEmkay.more",
+   "link": {
+    "url": "https://github.com/emkay-voice/emkay",
+    "label": "aboutEmkay.more.link"
+   }
+  },
+  {
+   "type": "status",
+   "heading": "aboutEmkay.version.heading",
+   "query": "ovos.about-emkay.version",
+   "rows": [
+    {
+     "label": "aboutEmkay.version.label",
+     "value": "{version}"
+    },
+    {
+     "label": "aboutEmkay.built.label",
+     "value": "{built:date}"
+    }
+   ],
+   "show": "version"
+  },
+  {
+   "type": "text",
+   "text": "aboutEmkay.notes",
+   "link": {
+    "url": "https://github.com/emkay-voice/emkay/releases",
+    "label": "aboutEmkay.notes.link"
+   }
+  },
+  {
+   "type": "text",
+   "heading": "aboutEmkay.made",
+   "text": "aboutEmkay.made.name",
+   "link": {
+    "url": "https://github.com/andlo",
+    "label": "aboutEmkay.made.link"
+   }
+  },
+  {
+   "type": "text",
+   "heading": "aboutEmkay.thanks",
+   "text": "aboutEmkay.thanks.ovos",
+   "link": {
+    "url": "https://openvoiceos.org",
+    "label": "aboutEmkay.thanks.ovos.link"
+   }
+  },
+  {
+   "type": "text",
+   "text": "aboutEmkay.thanks.mycroft",
+   "link": {
+    "url": "https://github.com/MycroftAI",
+    "label": "aboutEmkay.thanks.mycroft.link"
+   }
+  },
+  {
+   "type": "text",
+   "text": "aboutEmkay.thanks.visage",
+   "link": {
+    "url": "https://github.com/OscillateLabsLLC/ovos-visage",
+    "label": "aboutEmkay.thanks.visage.link"
+   }
+  },
+  {
+   "type": "text",
+   "text": "aboutEmkay.thanks.pyodide",
+   "link": {
+    "url": "https://pyodide.org",
+    "label": "aboutEmkay.thanks.pyodide.link"
+   }
+  },
+  {
+   "type": "text",
+   "text": "aboutEmkay.thanks.others"
+  },
+  {
+   "type": "text",
+   "text": "aboutEmkay.community",
+   "link": {
+    "url": "https://github.com/orgs/emkay-voice/discussions",
+    "label": "aboutEmkay.community.link"
+   }
   },
   {
    "type": "list",
