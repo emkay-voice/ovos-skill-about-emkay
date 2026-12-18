@@ -152,17 +152,23 @@ Installed where [ovos-control-panel](https://github.com/OpenVoiceOS/ovos-control
 runs, the skill adds an **About Emkay** page to its menu, right after the
 panel's own About. It shows the first chapter, where Emkay comes from, in the device's language, with
 the same pictures, and the name, maker and year from the settings below.
-Under the story are the news from the groups you follow, new and heard, each
-with a button that reads it aloud.
+Then which Emkay this is – its version and when it was built, with a link to the
+release notes (only on Emkay, which sets `EMKAY_BUILD`) – who made it, and the
+thanks to the projects it stands on, each with its link. Under them are the news
+from the groups you follow, new and heard, each with a button that reads it aloud.
+
+It is the page Emkay's ⚙ → *About Emkay* shows on the screen, drawn by
+[ovos-gui-web](https://github.com/emkay-voice/ovos-gui-web).
 
 The page is described in `controlpanel.json` (see the panel's
 [docs/pages.md](https://github.com/OpenVoiceOS/ovos-control-panel/blob/dev/docs/pages.md)):
 the panel draws it, and asks the skill for the story with the message
-`ovos.about-emkay.story` and for the news with `ovos.about-emkay.news`
+`ovos.about-emkay.story`, for the version with `ovos.about-emkay.version` and for the news with `ovos.about-emkay.news`
 (`ovos.about-emkay.news.read` reads one). Its texts are in `locale/<lang>/controlpanel.json`.
 The skill itself needs no web packages. The panel reads its pages when it
 starts, so restart it after installing the skill. Pictures in a page need
-ovos-control-panel 0.0.1a81 or newer.
+ovos-control-panel 0.0.1a81 or newer, and the links under the texts a panel with text links
+(OpenVoiceOS/ovos-control-panel#213); an older panel shows the texts without them.
 
 ## Settings
 

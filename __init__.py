@@ -73,6 +73,25 @@ COMMANDS = ("next", "back", "again")
 HERE = Path(__file__).resolve().parent
 
 
+
+def emkay_build() -> dict:
+    """Which Emkay this is, from the build it runs (EMKAY_BUILD, set by Emkay's worker from build.json):
+    version and when it was built (seconds). On another OVOS there is none: {}."""
+    import os
+    from datetime import datetime
+    try:
+        raw = json.loads(os.environ.get("EMKAY_BUILD") or "{}")
+    except ValueError:
+        return {}
+    out = {}
+    if isinstance(raw.get("version"), str) and raw["version"]:
+        out["version"] = raw["version"][:40]
+    try:
+        out["built"] = int(datetime.fromisoformat(str(raw["built"]).replace("Z", "+00:00")).timestamp())
+    except (KeyError, ValueError, TypeError):
+        pass
+    return out
+
 def story_folder(lang: str) -> Path:
     """The locale folder the story is read from for ``lang``: the language
     itself, then the same language in another country, then English."""
@@ -307,6 +326,8 @@ class AboutEmkaySkill(ConversationalSkill):
     def initialize(self):
         # the control panel's page (controlpanel.json) asks for the story
         self.add_event("ovos.about-emkay.story", self.handle_page_story, speak_errors=False)
+        # ... and which Emkay this is: its version and when it was built
+        self.add_event("ovos.about-emkay.version", self.handle_page_version, speak_errors=False)
         # news from Emkay: what's new in Emkay Discussions (above)
         self._news_cache = None
         self.heard = Heard(self.file_system.path)
@@ -323,6 +344,9 @@ class AboutEmkaySkill(ConversationalSkill):
 
     def handle_page_story(self, message: Message):
         self.bus.emit(message.response({"parts": story(self.lang, self.facts)}))
+
+    def handle_page_version(self, message: Message):
+        self.bus.emit(message.response(emkay_build()))
 
     @classproperty
     def runtime_requirements(self):
