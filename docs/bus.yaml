@@ -26,6 +26,12 @@ emits:
   ovos.common_reading.vocabulary:
     when: the words for "the announcements from Emkay" in each language
     data: '{remove, skill_id}'
+  ovos.guardian.network:
+    when: asks Guardian what went out today, for Emkay's story
+  ovos.guardian.status:
+    when: asks Guardian where Emkay hears and speaks, for Emkay's story
+  skillmanager.list:
+    when: asks which skills are installed, for Emkay's story
 listens:
   ovos.about-emkay.news:
     does: 'control panel: Emkay''s news, with what hasn''t been heard yet'
@@ -42,3 +48,9 @@ listens:
       or the newest one'
   ovos.common_reading.vocabulary.get:
     does: the words for "the announcements from Emkay" in each language
+  ovos.guardian.network.response:
+    does: the answer to ovos.guardian.network, which it asked
+  ovos.guardian.status.response:
+    does: the answer to ovos.guardian.status, which it asked
+  skillmanager.list.response:
+    does: the answer to skillmanager.list, which it asked
