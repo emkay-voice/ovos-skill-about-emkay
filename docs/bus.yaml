@@ -1,0 +1,44 @@
+# The bus messages this repo sends and hears – read by the Emkay technical manual
+# (emkay.ai/technical-manual), format: github.com/emkay-voice/design/blob/main/guide/bus.md
+
+emits:
+  mycroft.audio.speech.stop:
+    when: stops Emkay's speech when the user interrupts the story
+  ovos.about-emkay.news.read.response:
+    when: answers ovos.about-emkay.news.read
+    data: '{ok}'
+  ovos.about-emkay.news.response:
+    when: answers ovos.about-emkay.news
+    data: '{items}'
+  ovos.about-emkay.story.response:
+    when: answers ovos.about-emkay.story
+    data: '{parts}'
+  ovos.common_reading.fetch_content.response:
+    when: the announcement, a sentence at a time; it is heard then
+    data: '{paragraphs}'
+  ovos.common_reading.pong:
+    when: answers common reading's ping – this provider is here
+    data: '{collection, skill_id}'
+  ovos.common_reading.search.response:
+    when: 'only when Emkay is named ("the announcements from Emkay"): the announcement whose title is asked for,
+      or the newest one'
+    data: '{collection, confidence, content_id, skill_id, title}'
+  ovos.common_reading.vocabulary:
+    when: the words for "the announcements from Emkay" in each language
+    data: '{remove, skill_id}'
+listens:
+  ovos.about-emkay.news:
+    does: 'control panel: Emkay''s news, with what hasn''t been heard yet'
+  ovos.about-emkay.news.read:
+    does: 'control panel: one news item, read aloud and marked as heard'
+  ovos.about-emkay.story:
+    does: 'control panel: Emkay''s story, in parts, in the device''s language'
+  ovos.common_reading.fetch_content.{self.skill_id}:
+    does: the announcement, a sentence at a time; it is heard then
+  ovos.common_reading.ping:
+    does: answers with ovos.common_reading.pong
+  ovos.common_reading.search:
+    does: 'only when Emkay is named ("the announcements from Emkay"): the announcement whose title is asked for,
+      or the newest one'
+  ovos.common_reading.vocabulary.get:
+    does: the words for "the announcements from Emkay" in each language
