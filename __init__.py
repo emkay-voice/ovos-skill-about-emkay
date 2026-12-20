@@ -370,13 +370,21 @@ class AboutEmkaySkill(ConversationalSkill):
 
     # -- the questions ovos-skill-personal answers ---------------------------
 
+    def _where(self, dialog):
+        """who_am_i and what_am_i tell he lives in your browser. Outside a
+        browser (a Mark II, a Pi, the house) he says the _here one, where
+        the language has it."""
+        if sys.platform != "emscripten" and self._has(f"{dialog}_here"):
+            return f"{dialog}_here"
+        return dialog
+
     @intent_handler("who_are_you.intent")
     def handle_who_are_you(self, message: Message):
-        self.say("who_am_i", "emkay.png")
+        self.say(self._where("who_am_i"), "emkay.png")
 
     @intent_handler("what_are_you.intent")
     def handle_what_are_you(self, message: Message):
-        self.say("what_am_i", "emkay.png")
+        self.say(self._where("what_am_i"), "emkay.png")
 
     @intent_handler("who_made_you.intent")
     def handle_who_made_you(self, message: Message):

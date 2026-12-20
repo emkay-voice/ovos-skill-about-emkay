@@ -181,3 +181,16 @@ def test_the_picture_moves_on_the_screen_and_ends(skill):
     assert skill.gui["image"] != first                 # a new frame
     skill._show({"kind": "face"})                      # his own face: the screen is let go
     assert not skill._gui_shown and skill._film is None
+
+
+def test_here_dialogs_do_not_say_browser():
+    """On a Mark II, a Pi or in the house he does not live in your browser."""
+    for lang, word in (("da-DK", "browser"), ("en-US", "browser")):
+        for dialog in ("who_am_i_here", "what_am_i_here"):
+            text = (ROOT / "locale" / lang / f"{dialog}.dialog").read_text(encoding="utf-8")
+            assert text.strip() and word not in text.lower(), (lang, dialog)
+
+
+def test_danish_asks_for_his_name():
+    lines = (ROOT / "locale" / "da-DK" / "who_are_you.intent").read_text(encoding="utf-8").splitlines()
+    assert "hvad hedder du" in lines
