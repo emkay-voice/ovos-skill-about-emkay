@@ -39,6 +39,9 @@ def labels(block):
     out = {block.get(k) for k in ("heading", "meta", "empty")} | {block.get("text") if block["type"] == "text" else None}
     out |= {block.get("split", {}).get(k) for k in ("true", "false")}
     out |= {a["label"] for a in block.get("actions", [])}
+    out |= {block.get("link", {}).get("label")}
+    for row in block.get("rows", []):
+        out |= {row.get("label"), row.get("text"), row.get("empty")}
     return out - {None}
 
 
@@ -83,3 +86,17 @@ def test_the_skill_answers_the_pages_question():
     skill.AboutEmkaySkill.handle_page_story(me, Message("ovos.about-emkay.story"))
     assert sent and sent[0].msg_type == "ovos.about-emkay.story.response"
     assert [p["id"] for p in sent[0].data["parts"]][0] == "mycroft"
+
+
+def test_the_page_says_which_emkay_this_is_and_nothing_on_another_ovos(monkeypatch):
+    monkeypatch.setenv("EMKAY_BUILD", json.dumps({"version": "0.4.2", "built": "2026-12-17T21:35:47Z", "build": "521"}))
+    assert skill.emkay_build() == {"version": "0.4.2", "built": 1797543347}
+    monkeypatch.setenv("EMKAY_BUILD", "not json")
+    assert skill.emkay_build() == {}
+    monkeypatch.delenv("EMKAY_BUILD")
+    assert skill.emkay_build() == {}
+
+
+def test_every_link_on_the_page_is_https():
+    links = [b["link"]["url"] for b in PAGE["blocks"] if "link" in b]
+    assert links and all(u.startswith("https://") for u in links)
