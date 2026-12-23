@@ -54,3 +54,5 @@ listens:
     does: the answer to ovos.guardian.status, which it asked
   skillmanager.list.response:
     does: the answer to skillmanager.list, which it asked
+  mycroft.skills.list:
+    does: 'the answer to skillmanager.list, which it asked: how many skills are installed, for Emkay''s story'
