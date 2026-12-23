@@ -39,6 +39,9 @@ listens:
     does: 'control panel: one news item, read aloud and marked as heard'
   ovos.about-emkay.story:
     does: 'control panel: Emkay''s story, in parts, in the device''s language'
+  ovos.about-emkay.version:
+    does: 'control panel: which Emkay this is, its version and when it was built'
+    reply: '{version, built}, or {} on another OVOS'
   ovos.common_reading.fetch_content.{self.skill_id}:
     does: the announcement, a sentence at a time; it is heard then
   ovos.common_reading.ping:
