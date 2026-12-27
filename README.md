@@ -172,15 +172,44 @@ ovos-control-panel 0.0.1a81 or newer, and the links under the texts a panel with
 
 ## Settings
 
-| setting | default |
-|---|---|
-| `assistant_name` | Emkay |
-| `creator` | Andreas Lorensen |
-| `year_of_birth` | 2026 |
-| `offer_next` | on: after a chapter, offer the next one |
-| `scene_pause` | 1: seconds between the scenes |
-| `news_follow_<group>` | a checkbox per group in Discussions: `announcements` on, the others off |
-| `news_at_start` | off: say when there is news, when Emkay starts |
+On the Skills page of the control panel, or in the file below.
+
+## Without the control panel
+
+The settings are in `~/.config/mycroft/skills/ovos-skill-about-emkay.emkay-voice/settings.json`:
+
+| Setting | Default | What it does |
+|---|---|---|
+| `assistant_name` | `"Emkay"` | What it says it is called |
+| `creator` | `"Andreas Lorensen"` | Who it says made it |
+| `year_of_birth` | `2026` | When it says it was made |
+| `offer_next` | `true` | After a chapter, offer the next one |
+| `scene_pause` | `1` | Seconds between the scenes |
+| `news_follow_announcements` | `true` | Follow the group *Announcements* in Emkay's discussions |
+| `news_follow_general` | `false` | Follow the group *General* in Emkay's discussions |
+| `news_follow_ideas` | `false` | Follow the group *Ideas* in Emkay's discussions |
+| `news_follow_polls` | `false` | Follow the group *Polls* in Emkay's discussions |
+| `news_follow_emkay-help` | `false` | Follow the group *Emkay Help* in Emkay's discussions |
+| `news_follow_store-skills` | `false` | Follow the group *Store and Skills* in Emkay's discussions |
+| `news_follow_emkay-home-help` | `false` | Follow the group *Emkay Home Help* in Emkay's discussions |
+| `news_follow_home-assistant` | `false` | Follow the group *Home Assistant* in Emkay's discussions |
+| `news_follow_skill-development` | `false` | Follow the group *Skill Development* in Emkay's discussions |
+| `news_follow_plugins-voices` | `false` | Follow the group *Plugins and Voices* in Emkay's discussions |
+| `news_follow_translations` | `false` | Follow the group *Translations* in Emkay's discussions |
+| `news_follow_show-and-tell` | `false` | Follow the group *Show and tell* in Emkay's discussions |
+| `news_at_start` | `false` | Say when there is news, when Emkay starts |
+
+For example, news when Emkay starts, also about the skills:
+
+```json
+{
+  "news_at_start": true,
+  "news_follow_store-skills": true
+}
+```
+
+OpenVoiceOS makes the file the first time the skill runs: add your lines inside its `{ }` and keep
+the rest. Changes work at once, `news_at_start` from the next start.
 
 ## License
 
