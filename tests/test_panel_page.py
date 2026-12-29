@@ -70,7 +70,7 @@ def test_the_story_is_told_with_its_pictures():
     for part in parts:
         assert "image" not in part or (ROOT / "gui" / "images" / part["image"]).is_file()
     # there is no free picture of the Mark 2 yet (CREDITS.md): it is drawn
-    assert all("image" in p for p in parts) and parts[1]["image"] == "mark1.png"
+    assert all("image" in p for p in parts) and parts[1]["image"] == "mark1.jpg"
 
 
 @pytest.mark.parametrize("lang, folder", [("da-dk", "da-dk"), ("de-at", "de-de"), ("xx-yy", "en-us"), ("", "en-us")])

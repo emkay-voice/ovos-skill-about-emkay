@@ -4,7 +4,9 @@
 
 | file | what | source | license |
 |---|---|---|---|
-| `mark1.png`, `mark2.png`, `mk.png`, `closed.png`, `me.png`, `open.png` | Mark 1, Mark 2 and the rest of the story | our own drawings (`tools/pictures.py`), after the clip art and the small Marks in [emkay-voice/nugget](https://github.com/emkay-voice/nugget) | Apache-2.0 |
+| `mark1.jpg` | Mark 1 | our own picture (`tools/marks/`), rendered from the drawings of the case in [MycroftAI/hardware-mycroft-mark-1](https://github.com/MycroftAI/hardware-mycroft-mark-1) | Apache-2.0; the case: CERN OHL v1.2 |
+| `mark2.jpg` | Mark II | our own model and picture (`tools/marks/`) | Apache-2.0 |
+| `mk.png`, `closed.png`, `me.png`, `open.png` | the rest of the story | our own drawings (`tools/pictures.py`), after the clip art in [emkay-voice/nugget](https://github.com/emkay-voice/nugget) | Apache-2.0 |
 | `mycroft.png` | Mycroft AI's mark, without the name, drawn after the logo | [Wikimedia Commons: Mycroft logo.svg](https://commons.wikimedia.org/wiki/File:Mycroft_logo.svg) | public domain (Commons); a trademark of Mycroft AI |
 | `ovos.png` | The OpenVoiceOS logo | [OpenVoiceOS/ovos_assets](https://github.com/OpenVoiceOS/ovos_assets) (`Logo/Raw/ovos-logo.svg`) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | `emkay.png` | The Emkay icon | [emkay-voice/emkay](https://github.com/emkay-voice/emkay) | Apache-2.0 |

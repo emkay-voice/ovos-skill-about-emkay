@@ -83,8 +83,8 @@ SCENES = {
     ],
     "origin": [
         ("mycroft", "origin_mycroft", {"kind": "timeline", "year": 2015, "logo": "mycroft.png"}),
-        ("mark1", "origin_mark1", {"kind": "timeline", "year": 2016, "photo": "mark1.png"}),
-        ("mark2", "origin_mark2", {"kind": "timeline", "year": 2018, "photo": "mark2.png"}),
+        ("mark1", "origin_mark1", {"kind": "timeline", "year": 2016, "photo": "mark1.jpg"}),
+        ("mark2", "origin_mark2", {"kind": "timeline", "year": 2018, "photo": "mark2.jpg"}),
         ("mk", "origin_mk", {"kind": "mk"}),
         ("closed", "origin_closed", {"kind": "community", "logo": None}),
         ("ovos", "origin_ovos", {"kind": "community", "logo": "ovos.png", "after": 8}),

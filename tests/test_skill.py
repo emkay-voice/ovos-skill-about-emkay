@@ -174,7 +174,7 @@ def test_the_picture_moves_on_the_screen_and_ends(skill):
     skill._screen = True
     skill.gui.show_page = lambda *a, **kw: None
     skill.gui.release = lambda *a, **kw: None
-    skill._show({"kind": "timeline", "year": 2016, "photo": "mark1.png"})
+    skill._show({"kind": "timeline", "year": 2016, "photo": "mark1.jpg"})
     first = skill.gui["image"]
     assert first.startswith("data:image/svg+xml;base64,")
     _t.sleep(0.6)

@@ -1,5 +1,6 @@
-"""Draws the pictures of the story on the About page, gui/images/*.png: white chalk and Emkay's blue on black,
-our own drawings, after the clip art and the little guests in emkay-voice/nugget.
+"""Draws the pictures of the story on the About page, gui/images/*.png (the two Marks are
+rendered, tools/marks/marks.py): white chalk and Emkay's blue on black,
+our own drawings, after the clip art in emkay-voice/nugget.
 
     pip install cairosvg pillow
     python tools/pictures.py
@@ -64,28 +65,6 @@ def save(name, *what, wide=WIDE, high=HIGH, out=480, card=True):
 save("mycroft", P("M100 6L190 56Q196 110 190 164L100 214L10 164Q4 110 10 56Z", B, B, 6),
      C(100, 36, 9, D), C(100, 110, 45, "none", D, 8), P("M100 76a34 34 0 0 0 0 68z", D),
      wide=200, high=220, out=300, card=False)
-
-# Mark 1: a loaf of a box on short legs, two rings of lights and a mouth of dots
-ring = lambda x, y, r=21: "".join(C(x + r * math.cos(a), y + r * math.sin(a), 3.7, B)
-                                  for a in (i * math.tau / 12 for i in range(12)))
-mouth = [(-22, -6), (-17, 0), (-10, 3), (-4, 3), (4, 3), (10, 3), (17, 0), (22, -6)]
-save("mark1", ground(190),
-     P("M70 170l-6 16h20l4-10zM206 172l10 17h16l-2-26z", D, W, 4.5),
-     P("M22 130C24 78 96 52 180 52C262 52 300 80 300 116C300 142 280 158 250 164L60 172C36 166 22 152 22 130Z", D, W, 5),
-     C(182, 52, 21, D, W, 4.5, ry=8), P("M161 51v-9q21-10 42 0v9", D, W, 4.5),
-     hatch(214, 66, 8, 9, 2.4, 14, 22), L("M262 138q22-6 36-18", G, 2.4),
-     C(136, 128, 114, D, W, 5, ry=43), C(136, 128, 104, "none", G, 1.8, ry=35),
-     ring(66, 128), ring(206, 128), *[C(136 + x, 130 + y, 2.9, B) for x, y in mouth])
-
-# Mark 2: a screen that leans back a little on its loudspeaker
-holes = "".join(C(122 + i * 9.3 + (j % 2) * 4.6, 160.5 + j * 7.6 - i * .42, 1.7, G) for j in range(5) for i in range(14))
-eye = lambda x: C(x, 86, 15, "none", W, 5.5) + C(x + 1, 88, 6.5, B) + C(x + 4, 85, 1.9, W)
-save("mark2", ground(204),
-     P("M62 54q0-10 10-12l34-8v164l-36-14q-8-4-8-12z", D, W, 5), hatch(72, 58, 9, 0, 13, 22, -4),
-     P("M106 146l148-7v50q0 7-8 8l-128 7q-12 0-12-10z", D, W, 5), holes,
-     P("M98 40q0-10 10-11l146-7q12 0 12 11v98q0 10-11 11l-146 9q-11 0-11-10z", D, W, 5.5),
-     P("M112 49q0-6 6-6l128-6q6 0 6 6v76q0 6-6 6l-128 8q-6 0-6-6z", "none", G, 1.8),
-     C(182, 30, 3, G), eye(156), eye(209), L("M160 112q22 15 44-1", W, 6))
 
 # M K 1 and M K 2: the numbers fall off, and M K is left
 em, kay = "M0 60V0L24 34L48 0V60", "M0 0V60M40 0L2 34M14 24L42 60"

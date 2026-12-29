@@ -21,12 +21,12 @@ A picture is drawn for a moment: frame(visual, t) is the SVG of `visual`
 the system image page, so it moves on every screen, also those that do not
 play SVG animation; tools/make_video.py draws the same frames into a video.
 
-Nothing but code and four small pictures (the Mark 1 photo and three logos,
+Nothing but code and a few small pictures (the two Marks and three logos,
 CREDITS.md): no video or sound files, so the skill takes very little room on
 the device. There are no words in the pictures, only years, names and
 numbers, so every language uses them as they are.
 
-A visual is a dict: {"kind": "timeline", "year": 2016, "photo": "mark1.png"}.
+A visual is a dict: {"kind": "timeline", "year": 2016, "photo": "mark1.jpg"}.
 The kinds are the functions in KINDS at the bottom.
 """
 import base64
@@ -104,13 +104,20 @@ def picture_size(name):
     return 400, 300
 
 
-def picture(name, cx, cy, width, height, opacity=1.0, zoom=1.0):
-    """A picture fitted into a box around (cx, cy), slowly zoomed."""
+def picture(name, cx, cy, width, height, opacity=1.0, zoom=1.0, corners=0):
+    """A picture fitted into a box around (cx, cy), slowly zoomed; with
+    `corners` it stays in a frame with round corners, and zooms inside it."""
     if opacity <= 0 or not (IMAGES / name).is_file():
         return ""
     w, h = picture_size(name)
-    s = min(width / w, height / h) * zoom
-    return (f'<image href="{picture_data(name)}" x="{cx - w * s / 2:.1f}" y="{cy - h * s / 2:.1f}" '
+    fit = min(width / w, height / h)
+    s = fit * zoom
+    frame = cut = ""
+    if corners:
+        frame = (f'<clipPath id="frame"><rect x="{cx - w * fit / 2:.1f}" y="{cy - h * fit / 2:.1f}" '
+                 f'width="{w * fit:.1f}" height="{h * fit:.1f}" rx="{corners}"/></clipPath>')
+        cut = ' clip-path="url(#frame)"'
+    return (f'{frame}<image{cut} href="{picture_data(name)}" x="{cx - w * s / 2:.1f}" y="{cy - h * s / 2:.1f}" '
             f'width="{w * s:.1f}" height="{h * s:.1f}" opacity="{clip(opacity):.2f}"/>')
 
 
@@ -255,7 +262,7 @@ def timeline(t, year, photo=None, logo=None, drawn=None, **_):
     show = phase(t, 0.6, 1.0)
     zoom = 1 + 0.06 * clip(t / 10)
     if photo:
-        out += picture(photo, 200, 160, 330, 250, show, zoom)
+        out += picture(photo, 200, 160, 330, 250, show, zoom, corners=16)
     if logo:
         out += picture(logo, 200, 160, 300, 220, show, zoom)
     if drawn == "face":
