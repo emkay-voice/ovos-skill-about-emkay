@@ -118,6 +118,8 @@ def first_line(path: Path) -> str:
 #: the titles of the story's parts on the control panel's page
 TITLES = {"mycroft": "Mycroft", "mark1": "Mark 1", "mark2": "Mark 2", "mk": "M K",
           "closed": "2023", "ovos": "OpenVoiceOS", "emkay": "Emkay", "open": "GitHub"}
+#: … and their pictures there (tools/pictures.py), where the scene itself draws a moving one
+PICTURES = {"mk": "mk.png", "closed": "closed.png", "emkay": "me.png", "open": "open.png"}
 
 
 def story(lang: str, facts: dict) -> list[dict]:
@@ -133,7 +135,7 @@ def story(lang: str, facts: dict) -> list[dict]:
         for key, value in facts.items():
             text = text.replace("{" + key + "}", str(value))
         part = {"id": scene_id, "title": TITLES[scene_id], "text": text}
-        image = visual.get("photo") or visual.get("logo")
+        image = visual.get("photo") or visual.get("logo") or PICTURES.get(scene_id)
         if image and (HERE / "gui" / "images" / image).is_file():
             part["image"] = image
         parts.append(part)

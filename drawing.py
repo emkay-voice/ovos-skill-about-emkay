@@ -26,7 +26,7 @@ CREDITS.md): no video or sound files, so the skill takes very little room on
 the device. There are no words in the pictures, only years, names and
 numbers, so every language uses them as they are.
 
-A visual is a dict: {"kind": "timeline", "year": 2016, "photo": "mark1.jpg"}.
+A visual is a dict: {"kind": "timeline", "year": 2016, "photo": "mark1.png"}.
 The kinds are the functions in KINDS at the bottom.
 """
 import base64
@@ -231,7 +231,7 @@ def _timeline_x(year):
 def timeline(t, year, photo=None, logo=None, drawn=None, **_):
     """The years along the bottom: the line grows to `year`, whose dot
     pulses; above it the photo or logo of that year (fading in, slowly
-    zooming) or a drawing ("mark2", "face")."""
+    zooming) or a drawing ("face")."""
     i = YEARS.index(year)
     y = 340
     x_from = _timeline_x(YEARS[i - 1]) if i else 50
@@ -258,24 +258,9 @@ def timeline(t, year, photo=None, logo=None, drawn=None, **_):
         out += picture(photo, 200, 160, 330, 250, show, zoom)
     if logo:
         out += picture(logo, 200, 160, 300, 220, show, zoom)
-    if drawn == "mark2":
-        out += mark2(200, 165, t, show)
-    elif drawn == "face":
+    if drawn == "face":
         out += device(200, 165, 200, 200, t, show, glow=show)
     return svg(out)
-
-
-def mark2(cx, cy, t, opacity=1.0):
-    """A screen with a face on a stand: the idea of the Mark 2 (there is no
-    free photo of it yet, CREDITS.md). Its face is Emkay's ring eyes."""
-    if opacity <= 0:
-        return ""
-    w, h = 220, 150
-    out = (f'<rect x="{cx - w / 2:.1f}" y="{cy - h / 2:.1f}" width="{w}" height="{h}" rx="26" '
-           f'fill="#111" stroke="{WHITE}" stroke-width="5"/>'
-           f'<path d="M{cx - 40:.1f} {cy + h / 2:.1f}l-14 26h108l-14-26" stroke="{WHITE}" stroke-width="5"/>')
-    out += emkay_face(cx, cy - 4, 52, t)
-    return f'<g opacity="{clip(opacity):.2f}">{out}</g>'
 
 
 def mk(t, **_):

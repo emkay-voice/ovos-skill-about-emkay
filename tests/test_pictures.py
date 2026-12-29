@@ -33,7 +33,7 @@ def test_every_picture_draws(visual, t):
 
 
 def test_the_pictures_are_small():
-    """No picture over 25 kB, the four the frames carry included; all of
+    """No picture over 25 kB, those the frames carry included; all of
     them together less than the old pictures' 490 kB by far."""
     sizes = [p.stat().st_size for p in (ROOT / "gui" / "images").iterdir()]
     assert max(sizes) < 25_000 and sum(sizes) < 60_000
@@ -52,6 +52,6 @@ def test_the_scenes_follow_the_facts():
 
 
 def test_a_photo_zooms_slowly_and_the_timeline_grows():
-    v = {"kind": "timeline", "year": 2016, "photo": "mark1.jpg"}
+    v = {"kind": "timeline", "year": 2016, "photo": "mark1.png"}
     assert drawing.frame(v, 1) != drawing.frame(v, 5)
-    assert "data:image/jpeg;base64," in drawing.frame(v, 3)
+    assert "data:image/png;base64," in drawing.frame(v, 3)
