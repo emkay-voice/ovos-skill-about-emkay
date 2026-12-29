@@ -7,3 +7,9 @@ __pycache__/
 # tools/make_video.py: Piper voices and the videos it makes
 voices/
 video/
+
+# tools/marks: the models it renders from, and the raw renders
+tools/marks/guests.py
+tools/marks/*.stl
+tools/marks/*.dxf
+tools/marks/*-raw.png
